@@ -1,0 +1,1 @@
+Hi everyone , this project is mainly used for fresher who waiting for job , for then this project  will from learning aptitude, logical reasoning from this he or she can crack the interview and they can take offer letter
