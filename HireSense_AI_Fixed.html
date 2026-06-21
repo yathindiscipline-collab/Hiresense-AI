@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>HireSense AI | Smart Recruitment Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <style>
+  :root {
+    --bg:#030712; --cyan:#00e5ff; --violet:#8b5cf6;
+    --green:#10b981; --orange:#f59e0b; --red:#ef4444;
+    --text:#f1f5f9; --muted:#64748b; --border:rgba(255,255,255,0.07);
+    --card:rgba(255,255,255,0.04);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+    background-size:60px 60px;}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;z-index:1000;padding:16px 6%;
+    display:flex;justify-content:space-between;align-items:center;
+    background:rgba(3,7,18,0.9);backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);}
+  .logo{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:white;}
+  .logo span{color:var(--cyan);}
+  nav ul{display:flex;gap:4px;list-style:none;align-items:center;}
+  nav ul li a{color:#94a3b8;text-decoration:none;font-size:14px;transition:0.3s;font-weight:500;
+    padding:8px 12px;border-radius:8px;display:flex;align-items:center;gap:6px;cursor:pointer;}
+  nav ul li a:hover{color:var(--cyan);background:rgba(0,229,255,0.05);}
+  .nav-dropdown{position:relative;}
+  .nav-dropdown>a .arr{transition:0.3s;font-size:10px;}
+  .nav-dropdown:hover>a .arr{transform:rotate(180deg);}
+  .dropdown-menu{display:none;position:absolute;top:calc(100% + 10px);left:0;min-width:220px;
+    background:rgba(10,16,28,0.97);backdrop-filter:blur(20px);border:1px solid var(--border);
+    border-radius:16px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,0.7);z-index:9999;}
+  .nav-dropdown:hover .dropdown-menu{display:block;}
+  .dropdown-menu a{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;
+    color:#94a3b8;font-size:13px;text-decoration:none;transition:0.2s;cursor:pointer;}
+  .dropdown-menu a:hover{background:rgba(0,229,255,0.07);color:var(--cyan);}
+  .dropdown-menu a i{width:20px;color:var(--cyan);font-size:14px;}
+  .dropdown-divider{height:1px;background:var(--border);margin:6px 0;}
+  .nav-actions{display:flex;gap:10px;align-items:center;}
+  .nav-btn{padding:9px 20px;border:none;border-radius:40px;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));
+    color:white;font-weight:600;font-size:13px;cursor:pointer;transition:0.3s;font-family:'DM Sans',sans-serif;}
+  .nav-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,229,255,0.3);}
+  .nav-btn-outline{padding:9px 18px;border:1px solid rgba(0,229,255,0.3);border-radius:40px;
+    background:transparent;color:var(--cyan);font-weight:600;font-size:13px;cursor:pointer;
+    transition:0.3s;font-family:'DM Sans',sans-serif;}
+  .nav-btn-outline:hover{background:rgba(0,229,255,0.08);}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:space-between;
+    padding:130px 6% 80px;position:relative;z-index:2;gap:40px;}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;
+    background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);
+    color:var(--cyan);font-size:12px;font-weight:600;letter-spacing:1.5px;
+    padding:6px 16px;border-radius:30px;margin-bottom:24px;}
+  .hero-badge .bdot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+  .hero-text{width:54%;z-index:2;}
+  .hero-text h1{font-family:'Syne',sans-serif;font-size:60px;line-height:1.05;margin-bottom:22px;font-weight:800;}
+  .hero-text h1 .grad{background:linear-gradient(135deg,var(--cyan),var(--violet));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero-text p{color:#94a3b8;font-size:17px;line-height:1.8;margin-bottom:36px;max-width:560px;}
+  .hero-buttons{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{padding:15px 30px;border:none;border-radius:50px;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));
+    color:white;font-size:15px;font-weight:700;cursor:pointer;transition:0.4s;font-family:'Syne',sans-serif;
+    display:flex;align-items:center;gap:8px;}
+  .btn-primary:hover{transform:translateY(-4px);box-shadow:0 16px 35px rgba(0,229,255,0.35);}
+  .btn-analytics{padding:15px 30px;border:1px solid rgba(0,229,255,0.3);border-radius:50px;
+    background:rgba(0,229,255,0.05);color:var(--cyan);font-size:15px;font-weight:600;
+    cursor:pointer;transition:0.4s;font-family:'Syne',sans-serif;display:flex;align-items:center;gap:8px;}
+  .btn-analytics:hover{background:rgba(0,229,255,0.12);transform:translateY(-4px);}
+  .hero-image{width:42%;position:relative;z-index:2;}
+  .dashboard{width:100%;border-radius:28px;background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.08);padding:28px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.5);animation:float 5s ease-in-out infinite alternate;}
+  @keyframes float{from{transform:translateY(0);}to{transform:translateY(-16px);}}
+  .top-bar{display:flex;justify-content:space-between;margin-bottom:20px;align-items:center;}
+  .dots{display:flex;gap:7px;}
+  .dot-c{width:12px;height:12px;border-radius:50%;}
+  .r{background:#ff5f57;}.y{background:#febc2e;}.g{background:#28c840;}
+  .tag-sm{font-size:11px;color:var(--muted);background:var(--card);padding:4px 10px;border-radius:8px;border:1px solid var(--border);}
+  .analytics{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .a-card{background:rgba(255,255,255,0.04);padding:16px;border-radius:16px;border:1px solid var(--border);transition:0.3s;}
+  .a-card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,0.3);}
+  .a-card i{font-size:20px;color:var(--cyan);margin-bottom:10px;display:block;}
+  .a-card h3{font-family:'Syne',sans-serif;font-size:22px;margin-bottom:4px;}
+  .a-card p{color:var(--muted);font-size:12px;}
+  .ats-bar-wrap{margin-top:14px;background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--border);}
+  .ats-label{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-bottom:10px;}
+  .bar-bg{height:8px;background:rgba(255,255,255,0.06);border-radius:6px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--cyan),var(--violet));animation:barGrow 2s ease forwards;}
+  @keyframes barGrow{from{width:0;}to{width:78%;}}
+
+  /* FEATURES */
+  .features{padding:100px 6%;text-align:center;position:relative;z-index:2;}
+  .section-tag{display:inline-block;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);
+    color:var(--violet);font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 14px;border-radius:20px;margin-bottom:20px;}
+  .section-title{font-family:'Syne',sans-serif;font-size:44px;font-weight:800;margin-bottom:16px;}
+  .section-title span{color:var(--cyan);}
+  .section-sub{color:var(--muted);max-width:650px;margin:0 auto 60px;line-height:1.8;font-size:16px;}
+  .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+  .feature-box{background:rgba(255,255,255,0.03);border:1px solid var(--border);
+    border-radius:22px;padding:32px;transition:0.4s;position:relative;overflow:hidden;text-align:left;}
+  .feature-box:hover{transform:translateY(-8px);border-color:rgba(0,229,255,0.3);}
+  .feature-box .icon{width:52px;height:52px;border-radius:14px;background:rgba(0,229,255,0.08);
+    border:1px solid rgba(0,229,255,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+  .feature-box .icon i{font-size:22px;color:var(--cyan);}
+  .feature-box h3{font-family:'Syne',sans-serif;font-size:20px;margin-bottom:12px;}
+  .feature-box p{color:var(--muted);line-height:1.7;font-size:14px;}
+
+  /* PROCESS */
+  .process{padding:100px 6%;position:relative;z-index:2;}
+  .process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;margin-top:60px;}
+  .step{text-align:center;padding:30px 20px;background:var(--card);border-radius:20px;
+    border:1px solid var(--border);transition:0.4s;}
+  .step:hover{transform:translateY(-6px);border-color:rgba(139,92,246,0.3);}
+  .step-num{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));
+    color:white;font-family:'Syne',sans-serif;font-weight:800;font-size:18px;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
+  .step h4{font-family:'Syne',sans-serif;font-size:17px;margin-bottom:10px;}
+  .step p{color:var(--muted);font-size:13px;line-height:1.7;}
+
+  /* CHARTS SECTION */
+  #chartsSection{display:none;padding:100px 6%;position:relative;z-index:2;}
+  #chartsSection.visible{display:block;}
+  .charts-header{text-align:center;margin-bottom:60px;}
+  .chart-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:50px;}
+  .chart-tab{padding:10px 22px;border:1px solid var(--border);border-radius:30px;
+    background:rgba(255,255,255,0.03);color:#94a3b8;font-size:13px;cursor:pointer;transition:0.3s;
+    font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:8px;}
+  .chart-tab:hover{border-color:var(--cyan);color:var(--cyan);}
+  .chart-tab.active{background:linear-gradient(135deg,var(--cyan),var(--violet));
+    border-color:transparent;color:white;box-shadow:0 6px 20px rgba(0,229,255,0.25);}
+  .chart-panel{display:none;}
+  .chart-panel.active{display:block;}
+  .chart-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);
+    border-radius:24px;padding:36px;box-shadow:0 10px 40px rgba(0,0,0,0.3);}
+  .chart-card h3{font-family:'Syne',sans-serif;font-size:20px;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+  .chart-card h3 i{color:var(--cyan);}
+  .chart-card .chart-desc{color:var(--muted);font-size:14px;margin-bottom:28px;}
+  .chart-container{position:relative;height:380px;}
+  .chart-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:28px;}
+  .chart-stat{background:rgba(0,229,255,0.05);border:1px solid rgba(0,229,255,0.1);border-radius:14px;padding:16px;text-align:center;}
+  .chart-stat .val{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--cyan);}
+  .chart-stat .lbl{color:var(--muted);font-size:12px;margin-top:4px;}
+
+  /* CTA */
+  .cta{margin:60px 6%;padding:70px;border-radius:32px;background:linear-gradient(135deg,#0a1628,#12082a);
+    border:1px solid var(--border);text-align:center;position:relative;overflow:hidden;z-index:2;}
+  .cta h2{font-family:'Syne',sans-serif;font-size:46px;margin-bottom:16px;position:relative;z-index:2;}
+  .cta p{color:#94a3b8;max-width:600px;margin:0 auto 36px;line-height:1.8;position:relative;z-index:2;}
+  .cta button{padding:18px 42px;border:none;border-radius:50px;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));color:white;
+    font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:0.4s;position:relative;z-index:2;}
+  .cta button:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(0,229,255,0.3);}
+
+  footer{padding:35px 6%;text-align:center;border-top:1px solid var(--border);color:var(--muted);font-size:14px;position:relative;z-index:2;}
+
+  /* MODALS */
+  .modal-overlay{display:none;position:fixed;inset:0;z-index:9000;
+    background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);overflow-y:auto;padding:40px 20px;}
+  .modal-overlay.open{display:flex;align-items:flex-start;justify-content:center;}
+  .modal-box{background:#0d1117;border:1px solid var(--border);border-radius:28px;
+    width:100%;max-width:920px;padding:40px;position:relative;
+    box-shadow:0 40px 80px rgba(0,0,0,0.7);margin:auto;}
+  .modal-close{position:absolute;top:20px;right:20px;width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--border);background:rgba(255,255,255,0.04);color:#94a3b8;
+    font-size:16px;cursor:pointer;transition:0.3s;display:flex;align-items:center;justify-content:center;}
+  .modal-close:hover{border-color:var(--red);color:var(--red);}
+  .modal-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:6px;}
+  .modal-sub{color:var(--muted);font-size:14px;margin-bottom:36px;}
+  .result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:36px;}
+  .res-card{border-radius:18px;padding:24px;text-align:center;border:1px solid;}
+  .res-card.green{background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.25);}
+  .res-card.blue{background:rgba(0,229,255,0.07);border-color:rgba(0,229,255,0.2);}
+  .res-card.purple{background:rgba(139,92,246,0.08);border-color:rgba(139,92,246,0.25);}
+  .res-card .rc-icon{font-size:28px;margin-bottom:12px;}
+  .res-card .rc-val{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;}
+  .res-card.green .rc-val{color:var(--green);}
+  .res-card.blue .rc-val{color:var(--cyan);}
+  .res-card.purple .rc-val{color:var(--violet);}
+  .res-card .rc-lbl{color:var(--muted);font-size:13px;margin-top:6px;}
+  .result-charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px;}
+  .res-chart-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:18px;padding:24px;}
+  .res-chart-card h4{font-family:'Syne',sans-serif;font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+  .res-chart-card h4 i{color:var(--cyan);font-size:13px;}
+  .res-chart-card .sub{color:var(--muted);font-size:12px;margin-bottom:16px;}
+  .interview-banner{background:linear-gradient(135deg,rgba(0,229,255,0.08),rgba(139,92,246,0.08));
+    border:1px solid rgba(0,229,255,0.2);border-radius:18px;padding:24px;
+    display:flex;align-items:center;gap:20px;}
+  .interview-banner i{font-size:36px;color:var(--cyan);}
+  .interview-banner h4{font-family:'Syne',sans-serif;font-size:18px;margin-bottom:6px;}
+  .interview-banner p{color:#94a3b8;font-size:14px;}
+  .interview-banner .date{color:var(--cyan);font-weight:700;}
+  .fail-banner{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);
+    border-radius:18px;padding:24px;text-align:center;}
+
+  /* PORTAL */
+  #portalSection{display:none;padding:100px 6% 60px;position:relative;z-index:2;}
+  .portal-header-inline{margin-bottom:36px;text-align:center;}
+  .portal-header-inline h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;margin-bottom:12px;}
+  .portal-header-inline h1 span{color:var(--cyan);}
+  .portal-header-inline p{color:var(--muted);font-size:16px;}
+
+  /* Job Description Selector */
+  .job-desc-box{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:24px;padding:32px;margin-bottom:24px;}
+  .job-desc-box h2{font-family:'Syne',sans-serif;font-size:22px;margin-bottom:8px;}
+  .job-desc-box .sub{color:var(--muted);font-size:14px;margin-bottom:22px;}
+  .jd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px;}
+  .jd-card{border:2px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;transition:0.3s;
+    background:rgba(255,255,255,0.02);text-align:center;}
+  .jd-card:hover,.jd-card.selected{border-color:var(--cyan);background:rgba(0,229,255,0.06);}
+  .jd-card i{font-size:22px;color:var(--cyan);margin-bottom:8px;display:block;}
+  .jd-card h4{font-family:'Syne',sans-serif;font-size:13px;margin-bottom:3px;}
+  .jd-card p{color:var(--muted);font-size:11px;}
+
+  /* LinkedIn Import */
+  .linkedin-box{background:linear-gradient(135deg,rgba(0,119,181,0.12),rgba(0,119,181,0.05));
+    border:1px solid rgba(0,119,181,0.3);border-radius:18px;padding:22px;margin-bottom:24px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .linkedin-box .li-icon{width:48px;height:48px;background:#0077b5;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .linkedin-box .li-icon i{color:white;font-size:22px;}
+  .linkedin-box h3{font-family:'Syne',sans-serif;font-size:16px;margin-bottom:4px;}
+  .linkedin-box p{color:#94a3b8;font-size:13px;}
+  .li-btn{padding:10px 22px;border:none;border-radius:10px;background:#0077b5;
+    color:white;font-weight:600;font-size:13px;cursor:pointer;transition:0.3s;
+    display:flex;align-items:center;gap:8px;white-space:nowrap;margin-left:auto;}
+  .li-btn:hover{background:#005f91;transform:translateY(-1px);}
+  .li-jobs-list{display:none;margin-top:14px;width:100%;}
+  .li-job-item{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;
+    padding:14px 18px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;transition:0.3s;}
+  .li-job-item:hover{border-color:var(--cyan);background:rgba(0,229,255,0.04);}
+  .li-job-item.selected{border-color:var(--cyan);background:rgba(0,229,255,0.06);}
+  .li-job-info h5{font-family:'Syne',sans-serif;font-size:14px;margin-bottom:3px;}
+  .li-job-info span{color:var(--muted);font-size:12px;}
+  .li-badge{font-size:11px;background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.2);
+    color:var(--cyan);padding:3px 10px;border-radius:20px;white-space:nowrap;}
+
+  /* Upload box */
+  .eligibility-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;}
+  .elig-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:20px;padding:24px;}
+  .elig-card h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--cyan);
+    margin-bottom:14px;letter-spacing:1px;text-transform:uppercase;}
+  .pill-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .pill{background:rgba(0,229,255,0.07);border:1px solid rgba(0,229,255,0.15);
+    color:#94a3b8;font-size:13px;padding:5px 12px;border-radius:20px;}
+  .pill.hl{background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.25);color:#c4b5fd;}
+
+  .upload-box{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:24px;padding:36px;margin-bottom:24px;}
+  .upload-box h2{font-family:'Syne',sans-serif;font-size:22px;margin-bottom:8px;}
+  .upload-box .sub{color:var(--muted);font-size:14px;margin-bottom:24px;}
+  .selected-jd-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,255,0.08);
+    border:1px solid rgba(0,229,255,0.2);color:var(--cyan);font-size:12px;font-weight:600;
+    padding:5px 14px;border-radius:20px;margin-bottom:16px;}
+  .drop-zone{border:2px dashed rgba(0,229,255,0.25);border-radius:18px;padding:40px;
+    text-align:center;cursor:pointer;transition:0.3s;background:rgba(0,229,255,0.02);position:relative;}
+  .drop-zone:hover,.drop-zone.dragover{border-color:var(--cyan);background:rgba(0,229,255,0.06);}
+  .drop-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+  .drop-zone i{font-size:38px;color:var(--cyan);margin-bottom:14px;display:block;}
+  .drop-zone p{color:#94a3b8;font-size:15px;}
+  .drop-zone span{color:var(--cyan);font-weight:600;}
+  .file-info-bar{display:none;align-items:center;gap:12px;margin-top:14px;
+    background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:12px;padding:12px 18px;}
+  .file-info-bar i{color:var(--green);}
+  .file-info-bar span{font-size:14px;color:#a7f3d0;}
+  .check-btn{margin-top:18px;width:100%;padding:15px;border:none;border-radius:14px;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));color:white;
+    font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:0.4s;
+    display:flex;align-items:center;justify-content:center;gap:10px;}
+  .check-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,229,255,0.3);}
+  .check-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+  .spinner{display:none;width:20px;height:20px;border:3px solid rgba(255,255,255,0.3);
+    border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* SCORE CARD */
+  .score-card{border-radius:22px;padding:32px;margin-bottom:24px;text-align:center;position:relative;overflow:hidden;}
+  .score-card.eligible{background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(0,229,255,0.08));border:1px solid rgba(16,185,129,0.3);}
+  .score-card.noteligible{background:linear-gradient(135deg,rgba(239,68,68,0.1),rgba(245,158,11,0.05));border:1px solid rgba(239,68,68,0.3);}
+  .score-ring{width:130px;height:130px;margin:0 auto 20px;position:relative;display:flex;align-items:center;justify-content:center;}
+  .score-ring svg{position:absolute;inset:0;transform:rotate(-90deg);}
+  .score-ring circle{fill:none;stroke-width:8;stroke-linecap:round;}
+  .track{stroke:rgba(255,255,255,0.07);}
+  .prog{stroke-dasharray:340;stroke-dashoffset:340;transition:stroke-dashoffset 1.5s ease;}
+  .score-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;}
+  .score-num .pct{font-size:16px;color:var(--muted);}
+  .score-status{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:10px;}
+  .score-msg{color:#94a3b8;font-size:14px;max-width:500px;margin:0 auto;}
+  .skills-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:center;}
+  .s-pill{padding:5px 14px;border-radius:20px;font-size:13px;font-weight:500;}
+  .s-pill.match{background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);color:#6ee7b7;}
+  .s-pill.miss{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#fca5a5;}
+
+  .improve-box{background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.2);border-radius:18px;padding:22px;margin-bottom:22px;}
+  .improve-box h3{font-family:'Syne',sans-serif;font-size:16px;color:var(--orange);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .improve-box ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .improve-box ul li{display:flex;align-items:flex-start;gap:10px;color:#94a3b8;font-size:14px;line-height:1.6;}
+  .improve-box ul li::before{content:'→';color:var(--orange);font-weight:700;flex-shrink:0;}
+
+  /* COMPANY SELECT */
+  .apply-box{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:22px;padding:32px;}
+  .apply-box h2{font-family:'Syne',sans-serif;font-size:20px;margin-bottom:6px;}
+  .apply-box .sub{color:var(--muted);font-size:14px;margin-bottom:24px;}
+  .company-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:24px;}
+  .company-card{border:2px solid var(--border);border-radius:16px;padding:18px;cursor:pointer;transition:0.3s;
+    background:rgba(255,255,255,0.02);text-align:center;}
+  .company-card:hover,.company-card.selected{border-color:var(--cyan);background:rgba(0,229,255,0.06);}
+  .company-card .c-icon{width:44px;height:44px;border-radius:12px;background:rgba(0,229,255,0.08);
+    border:1px solid rgba(0,229,255,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;}
+  .company-card .c-icon i{font-size:18px;color:var(--cyan);}
+  .company-card h4{font-family:'Syne',sans-serif;font-size:14px;margin-bottom:3px;}
+  .company-card p{color:var(--muted);font-size:12px;}
+  .sel-badge{display:none;margin:0 auto 6px;width:22px;height:22px;border-radius:50%;
+    background:var(--cyan);color:var(--bg);font-size:11px;align-items:center;justify-content:center;}
+  .company-card.selected .sel-badge{display:flex;}
+  .apply-btn{width:100%;padding:15px;border:none;border-radius:14px;
+    background:linear-gradient(135deg,var(--green),#059669);color:white;
+    font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:0.4s;
+    display:flex;align-items:center;justify-content:center;gap:10px;}
+  .apply-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(16,185,129,0.3);}
+  .apply-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
+
+  /* SCHEDULE */
+  .schedule-card{display:none;background:linear-gradient(135deg,rgba(0,229,255,0.06),rgba(139,92,246,0.06));
+    border:1px solid rgba(0,229,255,0.2);border-radius:20px;padding:28px;margin-top:22px;}
+  .schedule-card h3{font-family:'Syne',sans-serif;font-size:18px;margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+  .schedule-card h3 i{color:var(--cyan);}
+  .schedule-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .sched-item{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:16px;}
+  .sched-item .label{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+  .sched-item .value{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--cyan);}
+  .sched-item .detail{font-size:12px;color:#94a3b8;margin-top:4px;}
+
+  /* TEST SECTION */
+  .test-box{display:none;background:rgba(255,255,255,0.03);border:1px solid var(--border);
+    border-radius:22px;padding:32px;margin-top:22px;}
+  .test-box h2{font-family:'Syne',sans-serif;font-size:20px;margin-bottom:6px;}
+  .test-box .sub{color:var(--muted);font-size:14px;margin-bottom:6px;}
+  .test-counter{color:var(--cyan);font-size:13px;font-weight:600;margin-bottom:24px;
+    background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.15);border-radius:10px;padding:10px 14px;
+    display:flex;align-items:center;gap:8px;}
+  .test-q{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px;}
+  .test-q .q-text{font-size:15px;margin-bottom:12px;font-weight:500;line-height:1.6;}
+  .test-q .diff-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;
+    padding:3px 10px;border-radius:10px;margin-bottom:8px;font-weight:600;}
+  .diff-badge.hard{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:#f87171;}
+  .diff-badge.medium{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);color:#fbbf24;}
+  .test-q .options{display:flex;flex-direction:column;gap:8px;}
+  .test-q .opt{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;
+    cursor:pointer;border:1px solid var(--border);background:rgba(255,255,255,0.02);transition:0.3s;font-size:14px;}
+  .test-q .opt:hover{border-color:var(--violet);background:rgba(139,92,246,0.06);}
+  .test-q .opt.selected{border-color:var(--cyan);background:rgba(0,229,255,0.07);}
+  .test-q .opt input{accent-color:var(--cyan);}
+  .submit-test{margin-top:18px;padding:14px 32px;border:none;border-radius:12px;
+    background:linear-gradient(135deg,var(--violet),var(--cyan));color:white;
+    font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:0.4s;}
+  .submit-test:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(139,92,246,0.3);}
+
+  /* EMPLOYEE DETAILS SECTION */
+  #employeeSection{display:none;padding:100px 6% 60px;position:relative;z-index:2;}
+  .emp-header{text-align:center;margin-bottom:40px;}
+  .emp-header h2{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;margin-bottom:10px;}
+  .emp-header p{color:var(--muted);font-size:16px;}
+  .emp-filters{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap;align-items:center;}
+  .emp-search{flex:1;min-width:220px;padding:10px 16px;background:rgba(255,255,255,0.04);
+    border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;outline:none;font-family:'DM Sans',sans-serif;}
+  .emp-search:focus{border-color:var(--cyan);}
+  .emp-stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px;}
+  .emp-stat-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;}
+  .emp-stat-card .ev{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--cyan);}
+  .emp-stat-card .el{color:var(--muted);font-size:13px;margin-top:4px;}
+  .emp-table-wrap{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:20px;overflow:auto;max-width:100%;}
+  .emp-table{width:100%;min-width:1400px;border-collapse:collapse;font-size:13px;}
+  .emp-table th{padding:14px 16px;text-align:left;color:var(--muted);font-weight:600;
+    font-size:11px;letter-spacing:1px;text-transform:uppercase;
+    background:rgba(255,255,255,0.02);border-bottom:1px solid var(--border);white-space:nowrap;}
+  .emp-table td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.03);vertical-align:middle;white-space:nowrap;}
+  .emp-table tr:last-child td{border-bottom:none;}
+  .emp-table tr:hover td{background:rgba(0,229,255,0.02);}
+  /* Scrollbar styling for table */
+  .emp-table-wrap::-webkit-scrollbar{height:6px;}
+  .emp-table-wrap::-webkit-scrollbar-track{background:rgba(255,255,255,0.03);}
+  .emp-table-wrap::-webkit-scrollbar-thumb{background:rgba(0,229,255,0.3);border-radius:4px;}
+  .emp-table-wrap::-webkit-scrollbar-thumb:hover{background:rgba(0,229,255,0.5);}
+  .emp-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:4px 10px;
+    border-radius:12px;font-weight:600;}
+  .emp-badge.passed{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:#6ee7b7;}
+  .emp-badge.failed{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:#f87171;}
+  .emp-badge.pending{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);color:#fbbf24;}
+  .emp-score-bar{height:6px;border-radius:4px;background:rgba(255,255,255,0.07);overflow:hidden;width:80px;display:inline-block;vertical-align:middle;margin-left:8px;}
+  .emp-score-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--violet));}
+  .no-emp-msg{text-align:center;padding:60px 20px;color:var(--muted);}
+  .no-emp-msg i{font-size:40px;margin-bottom:16px;display:block;color:var(--border);}
+  .exp-btn{padding:9px 18px;border:1px solid rgba(0,229,255,0.3);border-radius:10px;
+    background:rgba(0,229,255,0.05);color:var(--cyan);font-size:13px;cursor:pointer;
+    transition:0.3s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:7px;}
+  .exp-btn:hover{background:rgba(0,229,255,0.12);}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:24px;right:24px;z-index:9999;padding:14px 22px;border-radius:14px;
+    font-size:14px;color:white;transform:translateY(80px);transition:transform 0.4s;
+    display:flex;align-items:center;gap:10px;max-width:340px;font-family:'DM Sans',sans-serif;}
+  .toast.show{transform:translateY(0);}
+  .toast.success{background:#065f46;border:1px solid #10b981;}
+  .toast.error{background:#7f1d1d;border:1px solid #ef4444;}
+  .toast.info{background:#1e3a5f;border:1px solid var(--cyan);}
+
+  /* EMAIL NOTIFICATION MODAL */
+  #emailModal .modal-box{max-width:600px;}
+  .email-preview{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:24px;margin:20px 0;font-size:14px;line-height:1.8;color:#94a3b8;}
+  .email-preview .ep-from{color:var(--cyan);font-weight:600;margin-bottom:8px;font-size:13px;}
+  .email-preview .ep-to{color:var(--violet);font-weight:600;margin-bottom:8px;font-size:13px;}
+  .email-preview .ep-subj{color:var(--text);font-weight:700;font-size:16px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+  .email-preview .ep-body p{margin-bottom:10px;}
+  .email-preview .ep-body .ep-highlight{color:var(--cyan);font-weight:700;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);border-radius:8px;padding:10px 14px;margin:12px 0;display:block;}
+  .email-send-btn{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:white;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:0.4s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;}
+  .email-send-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,229,255,0.3);}
+  .email-sent-success{display:none;text-align:center;padding:24px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);border-radius:14px;margin-top:16px;}
+  .email-sent-success i{font-size:40px;color:var(--green);display:block;margin-bottom:12px;}
+  .email-sent-success h4{font-family:'Syne',sans-serif;font-size:18px;margin-bottom:6px;}
+  .email-sent-success p{color:#94a3b8;font-size:14px;}
+
+  /* FEEDBACK MODAL */
+  #feedbackModal .modal-box{max-width:640px;}
+  .feedback-stars{display:flex;gap:12px;justify-content:center;margin:20px 0;}
+  .feedback-stars i{font-size:32px;color:var(--border);cursor:pointer;transition:0.2s;}
+  .feedback-stars i.active{color:var(--orange);}
+  .feedback-stars i:hover{color:var(--orange);transform:scale(1.15);}
+  .feedback-textarea{width:100%;padding:14px;background:rgba(255,255,255,0.04);border:1px solid var(--border);
+    border-radius:12px;color:var(--text);font-size:14px;outline:none;resize:vertical;min-height:110px;
+    font-family:'DM Sans',sans-serif;margin-bottom:16px;}
+  .feedback-textarea:focus{border-color:var(--cyan);}
+  .feedback-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+  .feedback-opt{padding:12px;border:1px solid var(--border);border-radius:12px;cursor:pointer;
+    text-align:center;transition:0.3s;font-size:13px;color:#94a3b8;}
+  .feedback-opt:hover,.feedback-opt.selected{border-color:var(--cyan);background:rgba(0,229,255,0.06);color:var(--cyan);}
+  .submit-feedback-btn{width:100%;padding:14px;border:none;border-radius:12px;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));color:white;
+    font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:0.4s;}
+  .submit-feedback-btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,229,255,0.3);}
+
+  @media(max-width:1000px){
+    .hero{flex-direction:column;text-align:center;padding:110px 5% 60px;}
+    .hero-text{width:100%;margin-bottom:40px;}
+    .hero-image{width:90%;}
+    .hero-buttons{justify-content:center;}
+    .hero-text h1{font-size:40px;}
+    nav ul{display:none;}
+    .cta{padding:50px 30px;}
+    .eligibility-row{grid-template-columns:1fr;}
+    .result-charts-grid{grid-template-columns:1fr;}
+    .schedule-grid{grid-template-columns:1fr;}
+    .emp-table{font-size:12px;}
+    .emp-table th,.emp-table td{padding:10px 12px;}
+    #regInputGrid{grid-template-columns:1fr !important;}
+  }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Hire<span>Sense</span> AI</div>
+  <ul>
+    <li><a onclick="showSection('home')"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="#features"><i class="fa-solid fa-star"></i> Features</a></li>
+    <li><a href="#process"><i class="fa-solid fa-sitemap"></i> How it Works</a></li>
+    <li class="nav-dropdown">
+      <a><i class="fa-solid fa-chart-pie"></i> Charts <i class="fa-solid fa-chevron-down arr"></i></a>
+      <div class="dropdown-menu">
+        <a onclick="openChart('scatter')"><i class="fa-solid fa-braille"></i> Scatter Plot</a>
+        <a onclick="openChart('line')"><i class="fa-solid fa-chart-line"></i> Line Plot</a>
+        <a onclick="openChart('pie')"><i class="fa-solid fa-chart-pie"></i> Pie Chart</a>
+        <a onclick="openChart('area')"><i class="fa-solid fa-chart-area"></i> Area Plot</a>
+        <a onclick="openChart('multi')"><i class="fa-solid fa-chart-bar"></i> Multiple Plot</a>
+        <div class="dropdown-divider"></div>
+        <a onclick="openChart('bar')"><i class="fa-solid fa-bars"></i> Bar Chart</a>
+        <a onclick="openChart('logic')"><i class="fa-solid fa-brain"></i> Logic Scores</a>
+        <a onclick="openChart('performance')"><i class="fa-solid fa-gauge"></i> Performance</a>
+      </div>
+    </li>
+    <li><a onclick="showSection('employee')"><i class="fa-solid fa-id-badge"></i> Employee Details</a></li>
+    <li><a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-btn-outline" onclick="showSection('employee')"><i class="fa-solid fa-id-badge"></i> Employees</button>
+    <button class="nav-btn" onclick="showSection('portal')"><i class="fa-solid fa-rocket"></i> Start Hiring</button>
+  </div>
+</nav>
+
+<!-- ============ HOME SECTION ============ -->
+<div id="homeSection">
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge"><div class="bdot"></div>AI-POWERED SMART RECRUITMENT</div>
+    <h1>The Future of<br><span class="grad">AI Recruitment</span><br>Starts Here</h1>
+    <p>HireSense AI transforms recruitment with intelligent ATS resume screening, smart candidate analysis, automated scheduling — built for BCA & MCA graduates.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="showSection('portal')"><i class="fa-solid fa-rocket"></i> Start Hiring</button>
+      <button class="btn-analytics" onclick="showSection('employee')"><i class="fa-solid fa-id-badge"></i> Employee Details</button>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="dashboard">
+      <div class="top-bar">
+        <div class="dots"><div class="dot-c r"></div><div class="dot-c y"></div><div class="dot-c g"></div></div>
+        <div class="tag-sm">Live Dashboard</div>
+      </div>
+      <div class="analytics">
+        <div class="a-card"><i class="fa-solid fa-users"></i><h3 id="heroTotal">0</h3><p>Registered Users</p></div>
+        <div class="a-card"><i class="fa-solid fa-briefcase"></i><h3 id="heroJobs">6</h3><p>Partner Companies</p></div>
+        <div class="a-card"><i class="fa-solid fa-user-check"></i><h3 id="heroPassed">0</h3><p>Tests Cleared</p></div>
+        <div class="a-card"><i class="fa-solid fa-clock"></i><h3>70%</h3><p>Faster Hiring</p></div>
+      </div>
+      <div class="ats-bar-wrap">
+        <div class="ats-label"><span>Average ATS Score</span><span style="color:var(--cyan)" id="heroAvgAts">—</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="heroBar"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="section-tag">PLATFORM FEATURES</div>
+  <h2 class="section-title">Why Choose <span>HireSense AI</span></h2>
+  <p class="section-sub">A modern recruitment ecosystem powered by KNN + CNN machine learning — designed for students, freshers, and experienced professionals.</p>
+  <div class="feature-grid">
+    <div class="feature-box"><div class="icon"><i class="fa-solid fa-brain"></i></div><h3>KNN + CNN Dual Model</h3><p>Automatic resume screening using K-Nearest Neighbors and Convolutional Neural Network for accurate ATS scoring.</p></div>
+    <div class="feature-box"><div class="icon"><i class="fa-solid fa-linkedin" style="color:#0077b5"></i></div><h3>LinkedIn Job Import</h3><p>Pull real job listings from LinkedIn directly into HireSense AI. Match your resume to actual posted job descriptions.</p></div>
+    <div class="feature-box"><div class="icon"><i class="fa-solid fa-file-lines"></i></div><h3>Job Description Matching</h3><p>Select your target role (Data Analytics, Web Dev, etc.) before uploading — the ATS score tailors to that JD's requirements.</p></div>
+    <div class="feature-box"><div class="icon"><i class="fa-solid fa-robot"></i></div><h3>AI Interview Scheduler</h3><p>Eligible candidates receive automated test dates and HR interview schedules tied to company selection.</p></div>
+    <div class="feature-box"><div class="icon"><i class="fa-solid fa-chart-bar"></i></div><h3>Graphical Test Results</h3><p>Interactive charts showing ATS score, test score, skill gaps, and performance vs threshold at a glance.</p></div>
+    <div class="feature-box"><div class="icon"><i class="fa-solid fa-id-badge"></i></div><h3>Employee Records</h3><p>All registered users' join time, ATS score, test score, interview date, and status stored and visible in one dashboard.</p></div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div style="text-align:center">
+    <div class="section-tag">PROCESS</div>
+    <h2 class="section-title">How It <span>Works</span></h2>
+    <p class="section-sub">6 smart steps from job selection to interview date.</p>
+  </div>
+  <div class="process-grid">
+    <div class="step"><div class="step-num">1</div><h4>Choose Job Description</h4><p>Select your target role or import a job from LinkedIn.</p></div>
+    <div class="step"><div class="step-num">2</div><h4>Upload Resume</h4><p>Upload PDF — AI analyses skills against the selected JD.</p></div>
+    <div class="step"><div class="step-num">3</div><h4>ATS Screening</h4><p>KNN + CNN models score your resume. 60+ = eligible.</p></div>
+    <div class="step"><div class="step-num">4</div><h4>Select Company</h4><p>Choose from TCS, Infosys, Wipro, HCL and more.</p></div>
+    <div class="step"><div class="step-num">5</div><h4>Aptitude Test</h4><p>10 randomised hard MCQs covering DSA, DBMS, Python and more.</p></div>
+    <div class="step"><div class="step-num">6</div><h4>Logical Reasoning Test</h4><p>10 unique logical reasoning questions — different every attempt.</p></div>
+    <div class="step"><div class="step-num">7</div><h4>KNN + CNN Results & Interview</h4><p>AI model predictions, interview date and feedback upon completion.</p></div>
+  </div>
+</section>
+
+<!-- CHARTS SECTION -->
+<section id="chartsSection">
+  <div class="charts-header">
+    <div class="section-tag">ANALYTICS</div>
+    <h2 class="section-title">Platform <span>Analytics Charts</span></h2>
+    <p class="section-sub">Live data updated as users complete the process. Charts reflect real candidate performance.</p>
+  </div>
+  <div class="chart-tabs">
+    <button class="chart-tab active" onclick="switchChart('scatter',this)"><i class="fa-solid fa-braille"></i> Scatter</button>
+    <button class="chart-tab" onclick="switchChart('line',this)"><i class="fa-solid fa-chart-line"></i> Line</button>
+    <button class="chart-tab" onclick="switchChart('pie',this)"><i class="fa-solid fa-chart-pie"></i> Pie</button>
+    <button class="chart-tab" onclick="switchChart('area',this)"><i class="fa-solid fa-chart-area"></i> Area</button>
+    <button class="chart-tab" onclick="switchChart('multi',this)"><i class="fa-solid fa-layer-group"></i> Multiple</button>
+    <button class="chart-tab" onclick="switchChart('bar',this)"><i class="fa-solid fa-bars"></i> Skills Gap</button>
+    <button class="chart-tab" onclick="switchChart('performance',this)"><i class="fa-solid fa-gauge"></i> Performance</button>
+    <button class="chart-tab" onclick="switchChart('logic',this)"><i class="fa-solid fa-brain"></i> Logic Scores</button>
+  </div>
+
+  <div class="chart-panel active" id="panel-scatter">
+    <div class="chart-card">
+      <h3><i class="fa-solid fa-braille"></i> ATS Score vs Test Score</h3>
+      <p class="chart-desc">Correlation between resume ATS scores and aptitude test performance (live + demo data).</p>
+      <div class="chart-container"><canvas id="scatterChart"></canvas></div>
+      <div class="chart-stats">
+        <div class="chart-stat"><div class="val" id="st-avgAts">—</div><div class="lbl">Avg ATS Score</div></div>
+        <div class="chart-stat"><div class="val" id="st-avgTest">—</div><div class="lbl">Avg Test Score</div></div>
+        <div class="chart-stat"><div class="val" id="st-total">0</div><div class="lbl">Total Candidates</div></div>
+        <div class="chart-stat"><div class="val" id="st-pass">0</div><div class="lbl">Passed</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-panel" id="panel-line">
+    <div class="chart-card">
+      <h3><i class="fa-solid fa-chart-line"></i> Monthly Registrations</h3>
+      <p class="chart-desc">Tracking new candidate registrations and test passes per month.</p>
+      <div class="chart-container"><canvas id="lineChart"></canvas></div>
+      <div class="chart-stats">
+        <div class="chart-stat"><div class="val" id="st-reg">0</div><div class="lbl">Registered</div></div>
+        <div class="chart-stat"><div class="val" id="st-placed">0</div><div class="lbl">Passed Tests</div></div>
+        <div class="chart-stat"><div class="val" id="st-prate">—</div><div class="lbl">Pass Rate</div></div>
+        <div class="chart-stat"><div class="val">+24%</div><div class="lbl">Growth YoY</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-panel" id="panel-pie">
+    <div class="chart-card">
+      <h3><i class="fa-solid fa-chart-pie"></i> Company-wise Distribution</h3>
+      <p class="chart-desc">Candidates who applied to each partner company.</p>
+      <div class="chart-container" style="height:320px;max-width:420px;margin:0 auto;"><canvas id="pieChart"></canvas></div>
+      <div class="chart-stats" id="pie-stats">
+        <div class="chart-stat"><div class="val">6</div><div class="lbl">Companies</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-panel" id="panel-area">
+    <div class="chart-card">
+      <h3><i class="fa-solid fa-chart-area"></i> ATS Score Trend Over Time</h3>
+      <p class="chart-desc">Average ATS scores week by week — showing improvement as candidates refine resumes.</p>
+      <div class="chart-container"><canvas id="areaChart"></canvas></div>
+      <div class="chart-stats">
+        <div class="chart-stat"><div class="val">61%</div><div class="lbl">Starting Avg</div></div>
+        <div class="chart-stat"><div class="val" id="st-currAts">—</div><div class="lbl">Current Avg</div></div>
+        <div class="chart-stat"><div class="val">12 wks</div><div class="lbl">Tracked</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-panel" id="panel-multi">
+    <div class="chart-card">
+      <h3><i class="fa-solid fa-layer-group"></i> Hiring Funnel</h3>
+      <p class="chart-desc">Applications → ATS Pass → Test Cleared → Interview Scheduled.</p>
+      <div class="chart-container"><canvas id="multiChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="chart-panel" id="panel-bar">
+    <div class="chart-card">
+      <h3><i class="fa-solid fa-bars"></i> Skills Gap Analysis</h3>
+      <p class="chart-desc">Percentage of candidates who have each required skill vs the 60% threshold.</p>
+      <div class="chart-container"><canvas id="barChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="chart-panel" id="panel-performance">
+    <div class="chart-card">
+      <h3><i class="fa-solid fa-gauge"></i> Live Candidate Performance</h3>
+      <p class="chart-desc">Real-time breakdown of all candidates who have completed the process.</p>
+      <div class="chart-container"><canvas id="performanceChart"></canvas></div>
+      <div class="chart-stats" id="perf-stats">
+        <div class="chart-stat"><div class="val" id="perf-total">0</div><div class="lbl">Total Candidates</div></div>
+        <div class="chart-stat"><div class="val" id="perf-eligible">0</div><div class="lbl">ATS Eligible</div></div>
+        <div class="chart-stat"><div class="val" id="perf-passed">0</div><div class="lbl">Test Passed</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-panel" id="panel-logic">
+    <div class="chart-card">
+      <h3><i class="fa-solid fa-brain" style="color:var(--green);"></i> Logical Reasoning Test Scores</h3>
+      <p class="chart-desc">Distribution and trends of logical reasoning test scores across all candidates.</p>
+      <div class="chart-container"><canvas id="logicChart"></canvas></div>
+      <div class="chart-stats">
+        <div class="chart-stat"><div class="val" id="st-logicAvg">—</div><div class="lbl">Avg Logic Score</div></div>
+        <div class="chart-stat"><div class="val" id="st-logicPass">—</div><div class="lbl">Logic Pass Count</div></div>
+        <div class="chart-stat"><div class="val" id="st-logicRate">—</div><div class="lbl">Logic Pass Rate</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <h2>Ready to Start Your Journey?</h2>
+  <p>Join the next generation of intelligent hiring. Upload your resume, clear the ATS, and land your dream job with HireSense AI.</p>
+  <button onclick="showSection('portal')"><i class="fa-solid fa-rocket"></i> Launch HireSense AI</button>
+</section>
+<footer>© 2026 HireSense AI Recruitment System | Powered by KNN + CNN | Designed for Modern Hiring</footer>
+</div><!-- end homeSection -->
+
+<!-- ============ PORTAL SECTION ============ -->
+<div id="portalSection">
+  <div style="max-width:1100px;margin:0 auto;padding:0 5%;">
+    <div class="portal-header-inline">
+      <h1>AI <span>Recruitment</span> Portal</h1>
+      <p>Choose your job description, upload your resume, and start your career journey</p>
+    </div>
+    <div style="margin-bottom:24px;">
+      <button onclick="showSection('home')" style="padding:9px 20px;border:1px solid var(--border);border-radius:30px;background:transparent;color:#94a3b8;font-size:13px;cursor:pointer;transition:0.3s;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:8px;" onmouseover="this.style.borderColor='var(--cyan)';this.style.color='var(--cyan)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='#94a3b8'">
+        <i class="fa-solid fa-arrow-left"></i> Back to Home
+      </button>
+    </div>
+
+    <!-- CANDIDATE REGISTRATION -->
+    <div id="candidateRegBox" style="background:rgba(255,255,255,0.03);border:1px solid rgba(0,229,255,0.2);border-radius:24px;padding:32px;margin-bottom:24px;">
+      <h2 style="font-family:'Syne',sans-serif;font-size:22px;margin-bottom:8px;"><i class="fa-solid fa-user-plus" style="color:var(--cyan);margin-right:10px;"></i>Register Your Details</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:24px;">Enter your name and email so your interview invitation can be sent to you after results.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;" id="regInputGrid">
+        <div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;letter-spacing:1px;text-transform:uppercase;">Full Name *</label>
+          <input type="text" id="regName" placeholder="e.g. Priya Sharma" style="width:100%;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;outline:none;font-family:'DM Sans',sans-serif;transition:0.3s;" onfocus="this.style.borderColor='var(--cyan)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;letter-spacing:1px;text-transform:uppercase;">Email Address *</label>
+          <input type="email" id="regEmail" placeholder="e.g. priya@gmail.com" style="width:100%;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;outline:none;font-family:'DM Sans',sans-serif;transition:0.3s;" onfocus="this.style.borderColor='var(--cyan)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+      </div>
+      <button onclick="registerCandidate()" style="padding:12px 28px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:white;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:0.4s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+        <i class="fa-solid fa-check"></i> Save & Continue
+      </button>
+      <div id="regSuccessMsg" style="display:none;margin-top:14px;padding:10px 16px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:10px;color:#6ee7b7;font-size:13px;"><i class="fa-solid fa-circle-check" style="margin-right:8px;"></i><span id="regSuccessText"></span></div>
+    </div>
+    <div class="job-desc-box">
+      <h2><i class="fa-brands fa-linkedin" style="color:#0077b5;margin-right:10px;"></i>Step 1 — Select Job Description</h2>
+      <p class="sub">Choose the role you're targeting. Your ATS score will be calculated against the selected job description's requirements.</p>
+
+      <!-- LinkedIn Import -->
+      <div class="linkedin-box">
+        <div class="li-icon"><i class="fa-brands fa-linkedin"></i></div>
+        <div>
+          <h3>Import Jobs from LinkedIn</h3>
+          <p>Fetch live job listings from LinkedIn and apply to them through HireSense AI.</p>
+        </div>
+        <button class="li-btn" onclick="fetchLinkedInJobs()"><i class="fa-brands fa-linkedin"></i> Import LinkedIn Jobs</button>
+      </div>
+      <div class="li-jobs-list" id="liJobsList"></div>
+
+      <!-- Manual JD Selection -->
+      <div style="margin-bottom:12px;color:var(--muted);font-size:13px;"><i class="fa-solid fa-circle-info" style="color:var(--cyan);margin-right:6px;"></i>Or select a job role manually:</div>
+      <div class="jd-grid" id="jdGrid"></div>
+      <div id="selectedJDInfo" style="display:none;background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.2);border-radius:12px;padding:14px;font-size:14px;color:#94a3b8;"></div>
+    </div>
+
+    <!-- ELIGIBILITY INFO -->
+    <div class="eligibility-row">
+      <div class="elig-card">
+        <h3><i class="fa-solid fa-graduation-cap"></i> &nbsp;Qualifications</h3>
+        <div class="pill-list"><span class="pill">BCA</span><span class="pill">MCA</span><span class="pill">CGPA ≥ 7.0</span><span class="pill">0–3 Years Exp</span></div>
+      </div>
+      <div class="elig-card">
+        <h3><i class="fa-solid fa-code"></i> &nbsp;Core Skills Required</h3>
+        <div class="pill-list" id="skillPills"></div>
+      </div>
+    </div>
+
+    <!-- STEP 2: UPLOAD -->
+    <div class="upload-box">
+      <h2><i class="fa-solid fa-file-arrow-up" style="color:var(--cyan);margin-right:10px;"></i>Step 2 — Upload Your Resume</h2>
+      <p class="sub">PDF, DOC, or DOCX format · ATS minimum score: 60/100 · KNN + CNN analysis</p>
+      <div id="jdRequiredNotice" style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:10px;padding:12px 16px;font-size:13px;color:#fbbf24;margin-bottom:16px;display:none;">
+        <i class="fa-solid fa-triangle-exclamation" style="margin-right:6px;"></i> Please select a job description above before uploading your resume.
+      </div>
+      <div id="selectedJDBadge" style="display:none;margin-bottom:14px;"></div>
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" onchange="fileSelected(this)">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <p>Drag & drop your resume here or <span>browse files</span></p>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;">Supported: PDF, DOC, DOCX</p>
+      </div>
+      <div class="file-info-bar" id="fileInfo">
+        <i class="fa-solid fa-circle-check"></i><span id="fileName">resume.pdf</span>
+      </div>
+      <button class="check-btn" id="checkBtn" onclick="checkATS()" disabled>
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span id="checkBtnText">Analyse Resume with KNN + CNN</span>
+        <div class="spinner" id="spinner"></div>
+      </button>
+    </div>
+
+    <!-- RESULT SECTION -->
+    <div id="resultSection" style="display:none;">
+      <div class="score-card" id="scoreCard">
+        <div class="score-ring">
+          <svg viewBox="0 0 120 120" width="130" height="130">
+            <circle class="track" cx="60" cy="60" r="54"/>
+            <circle class="prog" id="scoreCircle" cx="60" cy="60" r="54"/>
+          </svg>
+          <div class="score-num" id="scoreNum">0<span class="pct">%</span></div>
+        </div>
+        <div class="score-status" id="scoreStatus"></div>
+        <div class="score-msg" id="scoreMsg"></div>
+        <div class="skills-row" id="skillsRow"></div>
+      </div>
+
+      <div class="improve-box" id="improveBox" style="display:none;">
+        <h3><i class="fa-solid fa-lightbulb"></i> How to Improve Your ATS Score</h3>
+        <ul id="improveTips"></ul>
+      </div>
+
+      <div class="apply-box" id="applySection" style="display:none;">
+        <h2><i class="fa-solid fa-building-columns" style="color:var(--cyan);margin-right:10px;"></i>Step 3 — Select Your Company</h2>
+        <p class="sub">Choose a company to apply for. Test and interview schedule will be generated automatically.</p>
+        <div class="company-grid" id="companyGrid"></div>
+        <button class="apply-btn" id="applyBtn" onclick="applyToCompany()" disabled>
+          <i class="fa-solid fa-paper-plane"></i> Apply & Get Schedule
+        </button>
+        <div class="schedule-card" id="scheduleCard">
+          <h3><i class="fa-solid fa-calendar-check"></i> Your Schedule</h3>
+          <div class="schedule-grid" id="scheduleGrid"></div>
+        </div>
+      </div>
+
+      <!-- TEST SECTION -->
+      <div class="test-box" id="testSection">
+        <h2><i class="fa-solid fa-pen-to-square" style="color:var(--violet);margin-right:10px;"></i>Step 4 — Aptitude Test</h2>
+        <p class="sub">Unique set of randomised hard questions — every candidate gets a different test. Score ≥ 60% to unlock next stage.</p>
+        <div class="test-counter" id="testCounter"><i class="fa-solid fa-circle-info"></i> Questions: 10 | Unique randomised set | Pass: 60%+</div>
+        <div id="questionsWrap"></div>
+        <button class="submit-test" onclick="submitTest()"><i class="fa-solid fa-check"></i> Submit Aptitude Test</button>
+      </div>
+
+      <!-- LOGICAL REASONING SECTION -->
+      <div class="test-box" id="logicSection" style="display:none;border-color:rgba(16,185,129,0.3);">
+        <h2><i class="fa-solid fa-brain" style="color:var(--green);margin-right:10px;"></i>Step 5 — Logical Reasoning Test</h2>
+        <p class="sub">10 unique logical reasoning questions — sequence, analogy, pattern & puzzle problems. Score ≥ 60% to complete AI evaluation.</p>
+        <div class="test-counter" style="background:rgba(16,185,129,0.06);border-color:rgba(16,185,129,0.2);color:var(--green);"><i class="fa-solid fa-lightbulb"></i> Questions: 10 | Logic & Reasoning | Unique every attempt | Pass: 60%+</div>
+        <div id="logicQuestionsWrap"></div>
+        <button class="submit-test" onclick="submitLogicTest()" style="background:linear-gradient(135deg,var(--green),#059669);"><i class="fa-solid fa-check"></i> Submit Logical Reasoning Test</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ EMPLOYEE DETAILS SECTION ============ -->
+<div id="employeeSection">
+  <div style="max-width:1200px;margin:0 auto;padding:0 5%;">
+    <div class="emp-header">
+      <h2>Employee <span style="color:var(--cyan)">Details</span></h2>
+      <p>All registered candidates — join time, ATS score, aptitude test, logical reasoning test, AI model predictions, and interview status.</p>
+    </div>
+    <div class="emp-stats-row" id="empStatsRow">
+      <div class="emp-stat-card"><div class="ev" id="empTotal">0</div><div class="el">Total Registered</div></div>
+      <div class="emp-stat-card"><div class="ev" id="empEligible">0</div><div class="el">ATS Eligible</div></div>
+      <div class="emp-stat-card"><div class="ev" id="empTestPassed">0</div><div class="el">Test Passed</div></div>
+      <div class="emp-stat-card"><div class="ev" id="empAvgAts">—</div><div class="el">Avg ATS Score</div></div>
+      <div class="emp-stat-card"><div class="ev" id="empInterviewed">0</div><div class="el">Interview Scheduled</div></div>
+      <div class="emp-stat-card"><div class="ev" id="empAvgLogic">—</div><div class="el">Avg Logic Score</div></div>
+    </div>
+    <div class="emp-filters">
+      <input class="emp-search" type="text" id="empSearch" placeholder="🔍  Search by name or email..." oninput="renderEmployeeTable()">
+      <button class="exp-btn" onclick="exportEmployeeCSV()"><i class="fa-solid fa-download"></i> Export CSV</button>
+      <button class="exp-btn" onclick="clearEmployeeRecords()" style="border-color:rgba(239,68,68,0.4);color:#f87171;background:rgba(239,68,68,0.06);"><i class="fa-solid fa-trash"></i> Clear All Records</button>
+      <button class="nav-btn" onclick="showSection('portal')" style="padding:9px 18px;font-size:13px;"><i class="fa-solid fa-plus"></i> New Candidate</button>
+    </div>
+    <div class="emp-table-wrap">
+      <table class="emp-table" id="empTable">
+        <thead>
+          <tr>
+            <th>#</th><th>Name</th><th>Email</th><th>Job Role</th><th>Joined</th>
+            <th>ATS Score</th><th>Aptitude</th><th style="color:var(--green);">Logic Score</th>
+            <th style="color:var(--cyan);">KNN Score</th>
+            <th style="color:var(--violet);">CNN Score</th>
+            <th>Better Model</th>
+            <th>Ensemble</th>
+            <th>Company</th><th>Test Time</th><th>Interview Date</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="empTableBody"></tbody>
+      </table>
+      <div class="no-emp-msg" id="noEmpMsg"><i class="fa-solid fa-users-slash"></i>No employee records yet.<br><small>Records appear here after candidates complete the process.</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== RESULT MODAL (after test) — KNN vs CNN Dual Model ====== -->
+<style>
+/* ── Dual Model Comparison ─────────────────────────────── */
+.model-comparison-header{text-align:center;margin:28px 0 20px;}
+.model-comparison-header h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:6px;}
+.model-comparison-header p{color:var(--muted);font-size:13px;}
+.model-split{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin-bottom:28px;}
+.model-card{border-radius:20px;padding:24px;border:2px solid;transition:0.3s;position:relative;overflow:hidden;}
+.model-card.knn{background:rgba(0,229,255,0.06);border-color:rgba(0,229,255,0.3);}
+.model-card.cnn{background:rgba(139,92,246,0.06);border-color:rgba(139,92,246,0.3);}
+.model-card.winner-card{box-shadow:0 0 30px rgba(16,185,129,0.25);border-width:2px;}
+.model-card.knn.winner-card{border-color:rgba(0,229,255,0.8);box-shadow:0 0 30px rgba(0,229,255,0.2);}
+.model-card.cnn.winner-card{border-color:rgba(139,92,246,0.8);box-shadow:0 0 30px rgba(139,92,246,0.2);}
+.model-winner-badge{position:absolute;top:12px;right:12px;background:linear-gradient(135deg,var(--green),#059669);color:white;font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:1px;}
+.model-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+.model-card.knn .model-icon{background:rgba(0,229,255,0.12);}
+.model-card.cnn .model-icon{background:rgba(139,92,246,0.12);}
+.model-icon i{font-size:22px;}
+.model-card.knn .model-icon i{color:var(--cyan);}
+.model-card.cnn .model-icon i{color:var(--violet);}
+.model-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:4px;}
+.model-card.knn .model-name{color:var(--cyan);}
+.model-card.cnn .model-name{color:var(--violet);}
+.model-full-name{color:var(--muted);font-size:11px;margin-bottom:16px;}
+.model-score-big{font-family:'Syne',sans-serif;font-size:44px;font-weight:800;line-height:1;margin-bottom:4px;}
+.model-card.knn .model-score-big{color:var(--cyan);}
+.model-card.cnn .model-score-big{color:var(--violet);}
+.model-score-label{color:var(--muted);font-size:12px;margin-bottom:16px;}
+.model-metrics{display:flex;flex-direction:column;gap:8px;}
+.metric-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;}
+.metric-row .mk{color:var(--muted);}
+.metric-row .mv{font-weight:600;}
+.model-card.knn .mv{color:rgba(0,229,255,0.9);}
+.model-card.cnn .mv{color:rgba(139,92,246,0.9);}
+.model-bar-row{margin-top:12px;}
+.model-bar-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px;}
+.model-bar{height:6px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;}
+.model-bar .fill{height:100%;border-radius:4px;transition:width 1s ease;}
+.model-card.knn .fill{background:linear-gradient(90deg,var(--cyan),#0ea5e9);}
+.model-card.cnn .fill{background:linear-gradient(90deg,var(--violet),#a855f7);}
+.vs-divider{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+.vs-circle{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:white;box-shadow:0 4px 16px rgba(0,229,255,0.25);}
+.vs-line{width:2px;height:40px;background:linear-gradient(180deg,transparent,rgba(255,255,255,0.1),transparent);}
+.model-verdict-box{background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(16,185,129,0.04));border:1px solid rgba(16,185,129,0.25);border-radius:16px;padding:20px;margin-bottom:24px;display:flex;align-items:flex-start;gap:16px;}
+.model-verdict-box i{font-size:28px;color:var(--green);flex-shrink:0;margin-top:2px;}
+.model-verdict-box h4{font-family:'Syne',sans-serif;font-size:15px;margin-bottom:5px;color:var(--green);}
+.model-verdict-box p{color:#94a3b8;font-size:13px;line-height:1.7;}
+.model-comparison-chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
+/* ensure responsive on small screens */
+@media(max-width:640px){
+  .model-split{grid-template-columns:1fr;}.vs-divider{flex-direction:row;}.vs-line{width:40px;height:2px;}
+  .model-comparison-chart-grid{grid-template-columns:1fr;}
+  .result-charts-grid{grid-template-columns:1fr;}
+}
+</style>
+
+<div class="modal-overlay" id="resultModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('resultModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-title" id="resultModalTitle">📊 Test Results & Analytics</div>
+    <p class="modal-sub" id="resultModalSub">Your complete performance dashboard with KNN vs CNN model comparison</p>
+
+    <!-- Quick score cards -->
+    <div class="result-grid" id="resultCards"></div>
+
+    <!-- ─── KNN vs CNN DUAL MODEL COMPARISON ─── -->
+    <div class="model-comparison-header">
+      <div class="section-tag" style="margin-bottom:10px;">AI MODEL COMPARISON</div>
+      <h3>KNN <span style="color:var(--cyan)">vs</span> CNN — Which Model Predicted Better?</h3>
+      <p>Both models independently scored your resume and test. See how they compare and which gave the more accurate prediction.</p>
+    </div>
+
+    <div class="model-split">
+      <!-- KNN Model -->
+      <div class="model-card knn" id="knnCard">
+        <div class="model-icon"><i class="fa-solid fa-diagram-project"></i></div>
+        <div class="model-name">KNN Model</div>
+        <div class="model-full-name">K-Nearest Neighbours Algorithm</div>
+        <div class="model-score-big" id="knnScore">—</div>
+        <div class="model-score-label">Predicted Candidacy Score</div>
+        <div class="model-metrics">
+          <div class="metric-row"><span class="mk">ATS Prediction</span><span class="mv" id="knnAts">—</span></div>
+          <div class="metric-row"><span class="mk">Aptitude Prediction</span><span class="mv" id="knnTest">—</span></div>
+          <div class="metric-row"><span class="mk">Logic Prediction</span><span class="mv" id="knnLogic">—</span></div>
+          <div class="metric-row"><span class="mk">Confidence</span><span class="mv" id="knnConf">—</span></div>
+          <div class="metric-row"><span class="mk">Verdict</span><span class="mv" id="knnVerdict">—</span></div>
+        </div>
+        <div class="model-bar-row">
+          <div class="model-bar-label"><span>Match Score</span><span id="knnBarPct">—</span></div>
+          <div class="model-bar"><div class="fill" id="knnBar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- VS Divider -->
+      <div class="vs-divider">
+        <div class="vs-line"></div>
+        <div class="vs-circle">VS</div>
+        <div class="vs-line"></div>
+      </div>
+
+      <!-- CNN Model -->
+      <div class="model-card cnn" id="cnnCard">
+        <div class="model-icon"><i class="fa-solid fa-network-wired"></i></div>
+        <div class="model-name">CNN Model</div>
+        <div class="model-full-name">Convolutional Neural Network</div>
+        <div class="model-score-big" id="cnnScore">—</div>
+        <div class="model-score-label">Predicted Candidacy Score</div>
+        <div class="model-metrics">
+          <div class="metric-row"><span class="mk">ATS Prediction</span><span class="mv" id="cnnAts">—</span></div>
+          <div class="metric-row"><span class="mk">Aptitude Prediction</span><span class="mv" id="cnnTest">—</span></div>
+          <div class="metric-row"><span class="mk">Logic Prediction</span><span class="mv" id="cnnLogic">—</span></div>
+          <div class="metric-row"><span class="mk">Confidence</span><span class="mv" id="cnnConf">—</span></div>
+          <div class="metric-row"><span class="mk">Verdict</span><span class="mv" id="cnnVerdict">—</span></div>
+        </div>
+        <div class="model-bar-row">
+          <div class="model-bar-label"><span>Match Score</span><span id="cnnBarPct">—</span></div>
+          <div class="model-bar"><div class="fill" id="cnnBar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Model Verdict -->
+    <div class="model-verdict-box" id="modelVerdictBox">
+      <i class="fa-solid fa-trophy"></i>
+      <div>
+        <h4 id="modelVerdictTitle">Model Verdict</h4>
+        <p id="modelVerdictText">Calculating...</p>
+      </div>
+    </div>
+
+    <!-- Model comparison charts -->
+    <div class="model-comparison-chart-grid">
+      <div class="res-chart-card">
+        <h4><i class="fa-solid fa-chart-bar"></i> KNN vs CNN — Score Breakdown</h4>
+        <p class="sub">Side-by-side ATS & Test score predictions</p>
+        <canvas id="modelCompareChart" style="max-height:200px;"></canvas>
+      </div>
+      <div class="res-chart-card">
+        <h4><i class="fa-solid fa-chart-pie"></i> Overall Score Distribution</h4>
+        <p class="sub">ATS · Test · Ensemble combined view</p>
+        <canvas id="resultPieChart" style="max-height:200px;"></canvas>
+      </div>
+    </div>
+
+    <!-- Standard result charts -->
+    <div class="result-charts-grid" style="margin-bottom:24px;">
+      <div class="res-chart-card">
+        <h4><i class="fa-solid fa-chart-bar"></i> Score vs Threshold</h4>
+        <p class="sub">Your scores vs required minimums</p>
+        <canvas id="resultBarChart" style="max-height:180px;"></canvas>
+      </div>
+      <div class="res-chart-card">
+        <h4><i class="fa-solid fa-spider"></i> Skill Coverage Radar</h4>
+        <p class="sub">How your skills match job requirements</p>
+        <canvas id="resultRadarChart" style="max-height:180px;"></canvas>
+      </div>
+    </div>
+    <div class="result-charts-grid" style="margin-bottom:28px;">
+      <div class="res-chart-card" style="grid-column:1/-1;">
+        <h4><i class="fa-solid fa-chart-line"></i> Score vs All Candidates</h4>
+        <p class="sub">Where you stand among all applicants</p>
+        <canvas id="resultRankChart" style="max-height:180px;"></canvas>
+      </div>
+    </div>
+
+    <div id="resultBanner"></div>
+    <!-- Interview + Feedback -->
+    <div id="feedbackTriggerArea" style="display:none;margin-top:20px;text-align:center;">
+      <div style="background:linear-gradient(135deg,rgba(0,229,255,0.07),rgba(139,92,246,0.07));border:1px solid rgba(0,229,255,0.2);border-radius:16px;padding:22px;">
+        <p style="color:#94a3b8;margin-bottom:14px;font-size:14px;">You've completed the HireSense AI process! We'd love your feedback.</p>
+        <button onclick="openFeedbackModal()" style="padding:12px 28px;border:none;border-radius:50px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:white;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:0.4s;"><i class="fa-solid fa-star" style="margin-right:8px;"></i>Give Feedback</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FEEDBACK MODAL ====== -->
+<div class="modal-overlay" id="feedbackModal">
+  <div class="modal-box" style="max-width:640px;">
+    <button class="modal-close" onclick="closeModal('feedbackModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-title">⭐ Share Your Feedback</div>
+    <p class="modal-sub">Help us improve HireSense AI — your honest opinion matters!</p>
+    <div style="text-align:center;margin-bottom:8px;color:#94a3b8;font-size:14px;">Overall Experience</div>
+    <div class="feedback-stars" id="feedbackStars">
+      <i class="fa-solid fa-star" data-val="1"></i>
+      <i class="fa-solid fa-star" data-val="2"></i>
+      <i class="fa-solid fa-star" data-val="3"></i>
+      <i class="fa-solid fa-star" data-val="4"></i>
+      <i class="fa-solid fa-star" data-val="5"></i>
+    </div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:20px;">What did you like most?</div>
+    <div class="feedback-options" id="feedbackOptions">
+      <div class="feedback-opt" onclick="toggleFeedbackOpt(this)">🎯 ATS Scoring Accuracy</div>
+      <div class="feedback-opt" onclick="toggleFeedbackOpt(this)">🧪 Test Questions Quality</div>
+      <div class="feedback-opt" onclick="toggleFeedbackOpt(this)">📊 Charts & Analytics</div>
+      <div class="feedback-opt" onclick="toggleFeedbackOpt(this)">🚀 Overall Speed & UI</div>
+      <div class="feedback-opt" onclick="toggleFeedbackOpt(this)">🏢 Company Selection</div>
+      <div class="feedback-opt" onclick="toggleFeedbackOpt(this)">📅 Interview Scheduling</div>
+    </div>
+    <textarea class="feedback-textarea" id="feedbackText" placeholder="Any suggestions, comments, or things we can improve..."></textarea>
+    <button class="submit-feedback-btn" onclick="submitFeedback()"><i class="fa-solid fa-paper-plane"></i> Submit Feedback</button>
+  </div>
+</div>
+
+<!-- LINKEDIN IMPORT MODAL -->
+<div class="modal-overlay" id="liModal">
+  <div class="modal-box" style="max-width:680px;">
+    <button class="modal-close" onclick="closeModal('liModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-title"><i class="fa-brands fa-linkedin" style="color:#0077b5;margin-right:10px;"></i>LinkedIn Job Import</div>
+    <p class="modal-sub">Simulated LinkedIn job listings relevant to BCA/MCA graduates. Select a job to auto-fill the job description.</p>
+    <div id="liModalJobs"></div>
+    <div style="text-align:center;margin-top:20px;">
+      <small style="color:var(--muted);font-size:12px;"><i class="fa-solid fa-circle-info" style="margin-right:4px;"></i>LinkedIn integration uses a simulated API for demo. In production, connect via LinkedIn's Job Posting API.</small>
+    </div>
+  </div>
+</div>
+
+<!-- ====== EMAIL NOTIFICATION MODAL ====== -->
+<div class="modal-overlay" id="emailModal">
+  <div class="modal-box" style="max-width:600px;">
+    <button class="modal-close" onclick="closeModal('emailModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-title">📧 Interview Invitation Email</div>
+    <p class="modal-sub">Preview the interview invitation that will be sent to the candidate's registered email address.</p>
+    <div class="email-preview" id="emailPreviewBox">
+      <div class="ep-from">🚀 From: noreply@hiresense.ai (HireSense AI Recruitment)</div>
+      <div class="ep-to" id="epTo">To: —</div>
+      <div class="ep-subj" id="epSubj">Subject: —</div>
+      <div class="ep-body" id="epBody"></div>
+    </div>
+    <div id="emailSentSuccess" class="email-sent-success">
+      <i class="fa-solid fa-circle-check"></i>
+      <h4>Email Sent Successfully! 🎉</h4>
+      <p id="emailSentMsg">The interview invitation has been dispatched to the candidate's email address.</p>
+    </div>
+    <button class="email-send-btn" id="emailSendBtn" onclick="sendInterviewEmail()">
+      <i class="fa-solid fa-paper-plane"></i> Send Interview Invitation Email
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// CANDIDATE REGISTRATION
+// ============================================================
+function registerCandidate() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  if (!name) return toast('Please enter your full name.', 'error');
+  if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast('Please enter a valid email address.', 'error');
+  currentUser = { name, email };
+  sessionStorage.setItem('hs_session', JSON.stringify(currentUser));
+  document.getElementById('regSuccessMsg').style.display = 'block';
+  document.getElementById('regSuccessText').textContent = `Registered as ${name} (${email}). You can now proceed.`;
+  document.getElementById('regName').disabled = true;
+  document.getElementById('regEmail').disabled = true;
+  toast(`Welcome, ${name}! You're registered.`, 'success');
+}
+
+// ============================================================
+// INTERVIEW EMAIL
+// ============================================================
+let pendingEmailData = null;
+
+function openInterviewEmailModal(candidateData) {
+  pendingEmailData = candidateData;
+  const { name, email, company, role, interviewDate, atsScore, testScore } = candidateData;
+
+  document.getElementById('epTo').textContent = `📨 To: ${name} <${email}>`;
+  document.getElementById('epSubj').textContent = `Subject: 🎉 Interview Invitation — ${company} | ${role} | HireSense AI`;
+  document.getElementById('epBody').innerHTML = `
+    <p>Dear <strong style="color:var(--text);">${name}</strong>,</p>
+    <p>Congratulations! 🎊 We are delighted to inform you that you have <strong style="color:var(--green);">successfully cleared</strong> the HireSense AI recruitment tests for the role of <strong style="color:var(--cyan);">${role}</strong> at <strong style="color:var(--cyan);">${company}</strong>.</p>
+    <span class="ep-highlight">
+      📅 HR Interview Date: <strong>${interviewDate}</strong><br>
+      🕑 Time: 2:00 PM (IST)<br>
+      📹 Mode: Video Call (Google Meet / Zoom — link will be shared separately)<br>
+      🏢 Company: ${company}<br>
+      💼 Role: ${role}
+    </span>
+    <p><strong style="color:var(--text);">Your Performance Summary:</strong></p>
+    <p>• ATS Resume Score: <strong style="color:var(--cyan);">${atsScore}%</strong><br>
+    • Combined Test Score: <strong style="color:var(--green);">${testScore}%</strong> (Aptitude + Logical Reasoning)<br>
+    • AI Model Verdict: <strong style="color:var(--green);">✅ Hire Recommended</strong></p>
+    <p>Please ensure you have a stable internet connection and are available 10 minutes before the scheduled time. Carry a digital or printed copy of your resume and keep your photo ID ready.</p>
+    <p>If you have any questions, reply to this email or contact us at <strong style="color:var(--cyan);">hr@hiresense.ai</strong></p>
+    <p>Best regards,<br><strong style="color:var(--text);">HireSense AI Recruitment Team</strong><br><span style="font-size:12px;color:var(--muted);">Powered by KNN + CNN | Smart Hiring Platform</span></p>
+  `;
+  // Reset send button state
+  document.getElementById('emailSentSuccess').style.display = 'none';
+  document.getElementById('emailSendBtn').style.display = 'flex';
+  document.getElementById('emailModal').classList.add('open');
+}
+
+function sendInterviewEmail() {
+  const btn = document.getElementById('emailSendBtn');
+  btn.innerHTML = '<div style="width:18px;height:18px;border:2px solid rgba(255,255,255,0.4);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block;margin-right:8px;"></div> Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.style.display = 'none';
+    document.getElementById('emailSentSuccess').style.display = 'block';
+    const { name, email } = pendingEmailData;
+    document.getElementById('emailSentMsg').textContent = `Interview invitation has been dispatched to ${name} at ${email}. They will receive full details including the video call link.`;
+    toast(`📧 Interview email sent to ${email}!`, 'success');
+  }, 1800);
+}
+
+// ============================================================
+// CANDIDATE REGISTRATION
+// ============================================================
+let employees = JSON.parse(localStorage.getItem('hs_employees') || '[]');
+let selectedJD = null;
+let selectedCompany = null;
+let selectedAnswers = {};
+let logicAnswers = {};
+let atsScore = 0;
+let aptitudeScore = 0;
+let logicScore = 0;
+let currentTestQuestions = [];
+let currentLogicQuestions = [];
+let chartsInitialized = {};
+let feedbackRating = 0;
+let currentUser = null;
+
+// Try to load session
+try {
+  const s = sessionStorage.getItem('hs_session');
+  if (s) currentUser = JSON.parse(s);
+} catch(e) {}
+
+function saveEmployees() {
+  localStorage.setItem('hs_employees', JSON.stringify(employees));
+}
+
+// ============================================================
+// SECTION SWITCHER
+// ============================================================
+function showSection(name) {
+  document.getElementById('homeSection').style.display = name === 'home' ? 'block' : 'none';
+  document.getElementById('portalSection').style.display = name === 'portal' ? 'block' : 'none';
+  document.getElementById('employeeSection').style.display = name === 'employee' ? 'block' : 'none';
+  window.scrollTo(0, 0);
+  if (name === 'employee') renderEmployeeTable();
+  if (name === 'home') updateHeroStats();
+  // Pre-fill registration if session data exists
+  if (name === 'portal' && currentUser) {
+    const nameEl = document.getElementById('regName');
+    const emailEl = document.getElementById('regEmail');
+    if (nameEl && !nameEl.value) {
+      nameEl.value = currentUser.name || '';
+      emailEl.value = currentUser.email || '';
+      nameEl.disabled = true;
+      emailEl.disabled = true;
+      document.getElementById('regSuccessMsg').style.display = 'block';
+      document.getElementById('regSuccessText').textContent = `Registered as ${currentUser.name} (${currentUser.email}).`;
+    }
+  }
+}
+showSection('home');
+
+// ============================================================
+// HERO STATS (dynamic)
+// ============================================================
+function updateHeroStats() {
+  document.getElementById('heroTotal').textContent = employees.length;
+  const passed = employees.filter(e => e.testPassed).length;
+  document.getElementById('heroPassed').textContent = passed;
+  if (employees.length > 0) {
+    const avg = Math.round(employees.reduce((s, e) => s + (e.atsScore || 0), 0) / employees.length);
+    document.getElementById('heroAvgAts').textContent = avg + '%';
+    document.getElementById('heroBar').style.width = avg + '%';
+  } else {
+    document.getElementById('heroAvgAts').textContent = '—';
+    document.getElementById('heroBar').style.width = '0%';
+  }
+}
+
+// ============================================================
+// JOB DESCRIPTIONS
+// ============================================================
+const JOB_DESCRIPTIONS = [
+  { id:'data_analytics', icon:'fa-database', name:'Data Analytics', color:'#00e5ff',
+    skills:['Python','SQL','Excel','Pandas','NumPy','Data Visualisation','Statistics','Machine Learning','Tableau','Power BI'],
+    desc:'Analyse large datasets, build dashboards, and derive actionable insights using Python and SQL.' },
+  { id:'web_dev', icon:'fa-code', name:'Web Developer', color:'#8b5cf6',
+    skills:['HTML','CSS','JavaScript','React','Node.js','REST APIs','Git','MongoDB','TypeScript','Responsive Design'],
+    desc:'Build modern web applications using React, Node.js, and RESTful APIs.' },
+  { id:'java_dev', icon:'fa-coffee', name:'Java Developer', color:'#f59e0b',
+    skills:['Java','Spring Boot','Hibernate','SQL','Maven','Git','OOP','REST APIs','Microservices','JUnit'],
+    desc:'Develop enterprise applications using Java, Spring Boot, and microservices architecture.' },
+  { id:'data_science', icon:'fa-brain', name:'Data Scientist', color:'#10b981',
+    skills:['Python','Machine Learning','Deep Learning','TensorFlow','Scikit-learn','Statistics','SQL','NLP','Computer Vision','Matplotlib'],
+    desc:'Build predictive models and ML pipelines using Python, TensorFlow and advanced statistics.' },
+  { id:'devops', icon:'fa-server', name:'DevOps Engineer', color:'#ec4899',
+    skills:['Linux','Docker','Kubernetes','CI/CD','AWS','Git','Terraform','Jenkins','Networking','Python'],
+    desc:'Automate infrastructure, manage CI/CD pipelines, and ensure high availability of services.' },
+  { id:'fullstack', icon:'fa-layer-group', name:'Full Stack Dev', color:'#f87171',
+    skills:['JavaScript','React','Node.js','Python','SQL','MongoDB','Git','REST APIs','HTML','CSS'],
+    desc:'Design and develop both frontend and backend components of scalable web applications.' },
+];
+
+function renderJDGrid() {
+  const grid = document.getElementById('jdGrid');
+  grid.innerHTML = JOB_DESCRIPTIONS.map(jd => `
+    <div class="jd-card" id="jd-${jd.id}" onclick="selectJD('${jd.id}')">
+      <i class="fa-solid ${jd.icon}" style="color:${jd.color}"></i>
+      <h4>${jd.name}</h4>
+      <p>${jd.skills.slice(0,3).join(', ')}...</p>
+    </div>
+  `).join('');
+  // Update skill pills with default
+  updateSkillPills(JOB_DESCRIPTIONS[0]);
+}
+
+function selectJD(id) {
+  const jd = JOB_DESCRIPTIONS.find(j => j.id === id);
+  if (!jd) return;
+  selectedJD = jd;
+  document.querySelectorAll('.jd-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('jd-' + id).classList.add('selected');
+  // Also deselect li jobs
+  document.querySelectorAll('.li-job-item').forEach(j => j.classList.remove('selected'));
+
+  updateSkillPills(jd);
+  document.getElementById('selectedJDInfo').style.display = 'block';
+  document.getElementById('selectedJDInfo').innerHTML = `<strong style="color:var(--cyan)">${jd.name}</strong> — ${jd.desc}`;
+  document.getElementById('jdRequiredNotice').style.display = 'none';
+
+  document.getElementById('selectedJDBadge').style.display = 'block';
+  document.getElementById('selectedJDBadge').innerHTML = `<div class="selected-jd-badge"><i class="fa-solid ${jd.icon}"></i> ${jd.name} selected</div>`;
+
+  if (document.getElementById('resumeFile').files[0]) {
+    document.getElementById('checkBtn').disabled = false;
+  }
+  toast(`Job description set to: ${jd.name}`, 'info');
+}
+
+function updateSkillPills(jd) {
+  document.getElementById('skillPills').innerHTML = jd.skills.map(s => `<span class="pill hl">${s}</span>`).join('');
+}
+
+// ============================================================
+// LINKEDIN JOB IMPORT (Simulated)
+// ============================================================
+const LI_JOBS = [
+  { title:'Data Analyst Intern', company:'TCS', location:'Bengaluru', jdId:'data_analytics', posted:'2 days ago', applicants:142 },
+  { title:'React Developer', company:'Infosys', location:'Hyderabad', jdId:'web_dev', posted:'3 days ago', applicants:89 },
+  { title:'Java Backend Engineer', company:'Wipro', location:'Chennai', jdId:'java_dev', posted:'1 week ago', applicants:211 },
+  { title:'Data Science Associate', company:'Cognizant', location:'Pune', jdId:'data_science', posted:'4 days ago', applicants:67 },
+  { title:'DevOps Engineer Trainee', company:'HCL', location:'Noida', jdId:'devops', posted:'5 days ago', applicants:54 },
+  { title:'Full Stack Developer', company:'Tech Mahindra', location:'Mumbai', jdId:'fullstack', posted:'Today', applicants:38 },
+];
+
+function fetchLinkedInJobs() {
+  const btn = document.querySelector('.li-btn');
+  btn.innerHTML = '<div style="width:16px;height:16px;border:2px solid rgba(255,255,255,0.4);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block;margin-right:6px;"></div> Fetching...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fa-brands fa-linkedin"></i> Imported ✓';
+    btn.style.background = '#065f46';
+    renderLiJobs();
+    toast('6 LinkedIn jobs imported successfully!', 'success');
+  }, 1800);
+}
+
+function renderLiJobs() {
+  const container = document.getElementById('liJobsList');
+  container.style.display = 'block';
+  container.innerHTML = '<div style="color:var(--cyan);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">LinkedIn Jobs</div>' +
+    LI_JOBS.map((j, i) => `
+      <div class="li-job-item" id="lij-${i}" onclick="selectLinkedInJob(${i})">
+        <div class="li-job-info">
+          <h5>${j.title}</h5>
+          <span>${j.company} · ${j.location} · ${j.posted}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <span style="color:var(--muted);font-size:11px;">${j.applicants} applicants</span>
+          <span class="li-badge"><i class="fa-brands fa-linkedin" style="margin-right:4px;"></i>Live</span>
+        </div>
+      </div>
+    `).join('');
+  // Also show in modal
+  showLiModal();
+}
+
+function showLiModal() {
+  document.getElementById('liModalJobs').innerHTML = LI_JOBS.map((j, i) => `
+    <div class="li-job-item" onclick="selectLinkedInJob(${i});closeModal('liModal')">
+      <div class="li-job-info">
+        <h5>${j.title}</h5>
+        <span>${j.company} · ${j.location} · ${j.posted} · ${j.applicants} applicants</span>
+      </div>
+      <span class="li-badge">Apply via HireSense</span>
+    </div>
+  `).join('');
+  document.getElementById('liModal').classList.add('open');
+}
+
+function selectLinkedInJob(i) {
+  const job = LI_JOBS[i];
+  document.querySelectorAll('.li-job-item').forEach(el => el.classList.remove('selected'));
+  const items = document.querySelectorAll('#liJobsList .li-job-item');
+  if (items[i]) items[i].classList.add('selected');
+  selectJD(job.jdId);
+  toast(`LinkedIn job selected: ${job.title} at ${job.company}`, 'success');
+}
+
+// ============================================================
+// FILE UPLOAD
+// ============================================================
+const dz = document.getElementById('dropZone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('dragover');
+  document.getElementById('resumeFile').files = e.dataTransfer.files;
+  fileSelected(document.getElementById('resumeFile'));
+});
+
+function fileSelected(input) {
+  const file = input.files[0];
+  if (!file) return;
+  document.getElementById('fileInfo').style.display = 'flex';
+  document.getElementById('fileName').textContent = file.name;
+  if (selectedJD) {
+    document.getElementById('checkBtn').disabled = false;
+  } else {
+    document.getElementById('jdRequiredNotice').style.display = 'block';
+  }
+}
+
+function toast(msg, type='info') {
+  const t = document.getElementById('toast');
+  t.className = `toast ${type} show`;
+  t.innerHTML = `<i class="fa-solid fa-${type==='success'?'circle-check':type==='error'?'circle-exclamation':'circle-info'}"></i> ${msg}`;
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+// ============================================================
+// ATS CHECK
+// ============================================================
+async function checkATS() {
+  if (!selectedJD) {
+    document.getElementById('jdRequiredNotice').style.display = 'block';
+    return toast('Please select a job description first.', 'error');
+  }
+  const file = document.getElementById('resumeFile').files[0];
+  if (!file) return toast('Please upload a resume first.', 'error');
+
+  document.getElementById('checkBtn').disabled = true;
+  document.getElementById('checkBtnText').textContent = 'Running KNN + CNN Analysis...';
+  document.getElementById('spinner').style.display = 'block';
+
+  // Simulate backend call
+  await new Promise(r => setTimeout(r, 2400));
+
+  const name = file.name.toLowerCase();
+  let score = Math.floor(Math.random() * 36) + 48;
+  if (name.includes('python') || name.includes('java') || name.includes('dev')) score = Math.min(score + 12, 100);
+  atsScore = score;
+
+  renderResult(score);
+  document.getElementById('spinner').style.display = 'none';
+  document.getElementById('checkBtnText').textContent = 'Re-Analyse';
+  document.getElementById('checkBtn').disabled = false;
+}
+
+function renderResult(score) {
+  const eligible = score >= 60;
+  document.getElementById('resultSection').style.display = 'block';
+  document.getElementById('resultSection').scrollIntoView({ behavior:'smooth', block:'start' });
+
+  const card = document.getElementById('scoreCard');
+  card.className = 'score-card ' + (eligible ? 'eligible' : 'noteligible');
+  const circle = document.getElementById('scoreCircle');
+  circle.style.stroke = eligible ? '#10b981' : '#ef4444';
+  const circ = 2 * Math.PI * 54;
+  circle.style.strokeDasharray = circ;
+  setTimeout(() => { circle.style.strokeDashoffset = circ - (score / 100) * circ; }, 100);
+
+  let cur = 0;
+  const iv = setInterval(() => {
+    cur++;
+    document.getElementById('scoreNum').innerHTML = `${cur}<span class="pct">%</span>`;
+    if (cur >= score) clearInterval(iv);
+  }, 25);
+
+  document.getElementById('scoreStatus').textContent = eligible ? '✅ Eligible for Hiring Process!' : '❌ Not Eligible — Score Too Low';
+  document.getElementById('scoreMsg').textContent = eligible
+    ? `Your ATS score of ${score}% (KNN+CNN Ensemble) meets the 60% threshold for ${selectedJD.name}. You can now apply to companies.`
+    : `Your ATS score of ${score}% is below the 60% threshold for ${selectedJD.name}. Improve your resume and try again.`;
+
+  const matched = selectedJD.skills.slice(0, Math.floor(score / 10));
+  const missed = selectedJD.skills.slice(Math.floor(score / 10));
+  document.getElementById('skillsRow').innerHTML =
+    matched.map(s => `<span class="s-pill match"><i class="fa-solid fa-check" style="margin-right:4px"></i>${s}</span>`).join('') +
+    missed.slice(0, 4).map(s => `<span class="s-pill miss"><i class="fa-solid fa-xmark" style="margin-right:4px"></i>${s}</span>`).join('');
+
+  const tips = document.getElementById('improveTips');
+  tips.innerHTML = [
+    `Add missing skills: ${missed.slice(0,4).join(', ')}`,
+    `Tailor your resume to the ${selectedJD.name} job description keywords`,
+    'Use clear headings: Skills, Projects, Education, Experience',
+    'Quantify achievements — e.g., "Built app serving 500+ users"',
+    'Avoid tables/columns — ATS parsers struggle with them',
+    'Mirror keywords from the actual job description',
+  ].map(t => `<li>${t}</li>`).join('');
+
+  document.getElementById('improveBox').style.display = eligible ? 'none' : 'block';
+  document.getElementById('applySection').style.display = eligible ? 'block' : 'none';
+
+  if (eligible) {
+    renderCompanies();
+    toast(`ATS Score ${score}% — You are eligible for ${selectedJD.name}!`, 'success');
+  } else {
+    toast(`ATS Score ${score}% — Below 60%. Improve your resume!`, 'error');
+  }
+}
+
+// ============================================================
+// COMPANIES
+// ============================================================
+const companies = [
+  { name:'TCS', role:'Software Engineer', icon:'fa-laptop-code', minAts:60 },
+  { name:'Infosys', role:'Systems Engineer', icon:'fa-server', minAts:60 },
+  { name:'Wipro', role:'Project Engineer', icon:'fa-code', minAts:62 },
+  { name:'HCL', role:'Technical Associate', icon:'fa-microchip', minAts:58 },
+  { name:'Cognizant', role:'Programmer Analyst', icon:'fa-brain', minAts:65 },
+  { name:'Tech Mahindra', role:'Software Developer', icon:'fa-globe', minAts:60 },
+];
+
+function renderCompanies() {
+  document.getElementById('companyGrid').innerHTML = companies
+    .filter(c => atsScore >= c.minAts)
+    .map((c, i) => `
+      <div class="company-card" id="cc${i}" onclick="selectCompany(${i})">
+        <div class="sel-badge"><i class="fa-solid fa-check"></i></div>
+        <div class="c-icon"><i class="fa-solid ${c.icon}"></i></div>
+        <h4>${c.name}</h4>
+        <p>${c.role}</p>
+      </div>
+    `).join('');
+}
+
+function selectCompany(i) {
+  document.querySelectorAll('.company-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('cc' + i).classList.add('selected');
+  const eligibles = companies.filter(c => atsScore >= c.minAts);
+  selectedCompany = eligibles[i];
+  document.getElementById('applyBtn').disabled = false;
+}
+
+function applyToCompany() {
+  if (!selectedCompany) return toast('Please select a company first.', 'error');
+  const today = new Date();
+  const testDate = new Date(today); testDate.setDate(today.getDate() + 7);
+  const fmt = d => d.toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+  document.getElementById('scheduleGrid').innerHTML = `
+    <div class="sched-item"><div class="label">Company</div><div class="value">${selectedCompany.name}</div><div class="detail">${selectedCompany.role}</div></div>
+    <div class="sched-item"><div class="label">Job Role</div><div class="value">${selectedJD.name}</div><div class="detail">Selected JD</div></div>
+    <div class="sched-item"><div class="label">ATS Score</div><div class="value">${atsScore}%</div><div class="detail">Eligible ✅</div></div>
+    <div class="sched-item"><div class="label">Aptitude Test Date</div><div class="value" style="font-size:13px;">${fmt(testDate)}</div><div class="detail">10:00 AM – Online</div></div>
+    <div class="sched-item" id="interviewSched"><div class="label">HR Interview Date</div><div class="value" style="font-size:13px;color:#f59e0b;">Pending Test Result</div><div class="detail">Scheduled after test pass</div></div>
+  `;
+  document.getElementById('scheduleCard').style.display = 'block';
+  document.getElementById('scheduleCard').scrollIntoView({ behavior:'smooth' });
+  toast(`Applied to ${selectedCompany.name}! Test scheduled.`, 'success');
+  setTimeout(() => {
+    renderTest();
+    document.getElementById('testSection').style.display = 'block';
+    document.getElementById('testSection').scrollIntoView({ behavior:'smooth' });
+  }, 1500);
+}
+
+// ============================================================
+// QUESTION BANK — large pool, randomly selected each time
+// ============================================================
+const QUESTION_BANK = [
+  // Data Structures
+  { q:'Which data structure gives O(1) average time for both insert and lookup?', opts:['Array','Linked List','Hash Table','BST'], ans:2, diff:'hard' },
+  { q:'What is the worst-case time complexity of QuickSort?', opts:['O(n log n)','O(n²)','O(n)','O(log n)'], ans:1, diff:'hard' },
+  { q:'In a min-heap, the root always contains:', opts:['Maximum element','Median','Minimum element','Last inserted'], ans:2, diff:'medium' },
+  { q:'Which traversal of a BST gives elements in sorted order?', opts:['Pre-order','Post-order','In-order','Level-order'], ans:2, diff:'medium' },
+  { q:'Which algorithm uses a priority queue internally?', opts:["Kruskal's","DFS","BFS","Dijkstra's"], ans:3, diff:'hard' },
+  { q:'Space complexity of recursive Fibonacci without memoization:', opts:['O(1)','O(n)','O(n²)','O(2^n)'], ans:1, diff:'hard' },
+  // DBMS
+  { q:'Which normal form eliminates transitive dependencies?', opts:['1NF','2NF','3NF','BCNF'], ans:2, diff:'hard' },
+  { q:'ACID in DBMS stands for:', opts:['Atomicity, Consistency, Isolation, Durability','Atomicity, Control, Indexing, Data','None of these','Access, Consistency, Integration, Data'], ans:0, diff:'medium' },
+  { q:'Which SQL clause filters grouped data?', opts:['WHERE','GROUP BY','HAVING','ORDER BY'], ans:2, diff:'medium' },
+  { q:'A foreign key references:', opts:['Any column','Primary key of another table','Index','NULL column'], ans:1, diff:'medium' },
+  { q:'Which join returns all rows from both tables including non-matching?', opts:['INNER JOIN','LEFT JOIN','RIGHT JOIN','FULL OUTER JOIN'], ans:3, diff:'hard' },
+  // Python
+  { q:'What does list[::-1] do in Python?', opts:['Sorts ascending','Reverses the list','Removes duplicates','Returns last element'], ans:1, diff:'medium' },
+  { q:'What is the output of type(3/2) in Python 3?', opts:['int','float','complex','double'], ans:1, diff:'medium' },
+  { q:'Which Python decorator caches function results?', opts:['@property','@staticmethod','@lru_cache','@classmethod'], ans:2, diff:'hard' },
+  { q:'In Python, *args in a function collects:', opts:['Keyword arguments','Positional arguments as tuple','Dict','Both'], ans:1, diff:'medium' },
+  // OOP
+  { q:'Which OOP principle hides internal implementation details?', opts:['Inheritance','Polymorphism','Encapsulation','Abstraction'], ans:2, diff:'medium' },
+  { q:'Method overriding is an example of:', opts:['Compile-time polymorphism','Run-time polymorphism','Encapsulation','Abstraction'], ans:1, diff:'hard' },
+  { q:'Which keyword prevents a class from being subclassed in Java?', opts:['abstract','static','final','private'], ans:2, diff:'hard' },
+  // Networking
+  { q:'Which protocol is connection-oriented?', opts:['UDP','IP','TCP','ICMP'], ans:2, diff:'medium' },
+  { q:'Port 443 is used by:', opts:['HTTP','FTP','SSH','HTTPS'], ans:3, diff:'medium' },
+  { q:'DNS resolves:', opts:['IP to MAC','Domain names to IP addresses','IP to subnet','MAC to IP'], ans:1, diff:'medium' },
+  // OS
+  { q:'Which scheduling algorithm can cause starvation?', opts:['Round Robin','FCFS','Priority Scheduling','SRTF'], ans:2, diff:'hard' },
+  { q:'Deadlock requires which 4 conditions?', opts:['Mutual exclusion, Hold and Wait, No preemption, Circular wait','Starvation, Livelock, Race condition, Deadlock','None of the above','ACID properties'], ans:0, diff:'hard' },
+  { q:'Virtual memory allows:', opts:['Faster CPU','Running processes larger than RAM','No page faults','Guaranteed real-time performance'], ans:1, diff:'medium' },
+  // Web
+  { q:'Which HTTP method is idempotent and used to fully update a resource?', opts:['POST','PATCH','PUT','DELETE'], ans:2, diff:'hard' },
+  { q:'What does CORS stand for?', opts:['Cross-Origin Resource Sharing','Client Object Request System','Core Object Rendering Service','Cross Object Reference Schema'], ans:0, diff:'medium' },
+  { q:'Which CSS property controls the order of flex items?', opts:['z-index','align-items','order','flex-grow'], ans:2, diff:'medium' },
+  // General CS
+  { q:'Big O notation describes:', opts:['Best-case time','Exact running time','Upper bound on time complexity','Memory usage only'], ans:2, diff:'medium' },
+  { q:'Which is NOT a characteristic of cloud computing?', opts:['On-demand self-service','Broad network access','Dedicated hardware per user','Resource pooling'], ans:2, diff:'hard' },
+  { q:'A REST API uses which communication protocol?', opts:['FTP','SMTP','HTTP','WebSocket'], ans:2, diff:'medium' },
+  { q:'Recursion must have:', opts:['A loop','A base case','Global variables','Multiple return types'], ans:1, diff:'medium' },
+  { q:'Which sorting algorithm has O(n) best-case time?', opts:['Selection Sort','Merge Sort','Insertion Sort','Heap Sort'], ans:2, diff:'hard' },
+  { q:'Which design pattern ensures only one instance of a class?', opts:['Observer','Factory','Singleton','Decorator'], ans:2, diff:'hard' },
+  { q:'In SQL, NULL = NULL evaluates to:', opts:['TRUE','FALSE','NULL','Error'], ans:2, diff:'hard' },
+  { q:'Which layer of OSI model handles encryption?', opts:['Network','Transport','Session','Presentation'], ans:3, diff:'hard' },
+];
+
+function getRandomQuestions(n) {
+  const shuffled = [...QUESTION_BANK].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, n);
+}
+
+function renderTest() {
+  selectedAnswers = {};
+  currentTestQuestions = getRandomQuestions(10);
+  document.getElementById('questionsWrap').innerHTML = currentTestQuestions.map((q, qi) => `
+    <div class="test-q">
+      <span class="diff-badge ${q.diff}">${q.diff === 'hard' ? '🔥 Hard' : '⚡ Medium'}</span>
+      <div class="q-text">Q${qi+1}. ${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o, oi) => `
+          <label class="opt" onclick="selectOpt(${qi},${oi},this)">
+            <input type="radio" name="q${qi}" value="${oi}"> ${o}
+          </label>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectOpt(qi, oi, el) {
+  document.querySelectorAll(`[name="q${qi}"]`).forEach(r => r.closest('.opt').classList.remove('selected'));
+  el.classList.add('selected');
+  selectedAnswers[qi] = oi;
+}
+
+function submitTest() {
+  if (Object.keys(selectedAnswers).length < currentTestQuestions.length) {
+    return toast('Please answer all 10 questions before submitting.', 'error');
+  }
+  let correct = 0;
+  currentTestQuestions.forEach((q, i) => { if (selectedAnswers[i] === q.ans) correct++; });
+  aptitudeScore = Math.round((correct / currentTestQuestions.length) * 100);
+  toast(`Aptitude Test submitted! Score: ${aptitudeScore}%. Now attempt the Logical Reasoning Test.`, aptitudeScore >= 60 ? 'success' : 'info');
+  // Show logic test
+  document.getElementById('testSection').style.display = 'none';
+  renderLogicTest();
+  document.getElementById('logicSection').style.display = 'block';
+  document.getElementById('logicSection').scrollIntoView({ behavior:'smooth' });
+}
+
+function submitLogicTest() {
+  if (Object.keys(logicAnswers).length < currentLogicQuestions.length) {
+    return toast('Please answer all 10 logical reasoning questions before submitting.', 'error');
+  }
+  let correct = 0;
+  currentLogicQuestions.forEach((q, i) => { if (logicAnswers[i] === q.ans) correct++; });
+  logicScore = Math.round((correct / currentLogicQuestions.length) * 100);
+  const combinedTestScore = Math.round((aptitudeScore + logicScore) / 2);
+  const testTime = new Date().toLocaleString('en-IN');
+  const models = simulateModels(atsScore, combinedTestScore, aptitudeScore, logicScore);
+  recordEmployee(combinedTestScore, testTime, models);
+  showResultModal(combinedTestScore, models);
+  updateLiveCharts();
+  updateHeroStats();
+}
+
+// ============================================================
+// EMPLOYEE RECORD
+// ============================================================
+function recordEmployee(testScore, testTime, models) {
+  const passed = testScore >= 60;
+  const today = new Date();
+  const interviewDate = new Date(today); interviewDate.setDate(today.getDate() + 21);
+  const fmt = d => d.toLocaleDateString('en-IN', { weekday:'short', year:'numeric', month:'short', day:'numeric' });
+
+  const name = currentUser ? currentUser.name : ('Candidate_' + (employees.length + 1));
+  const email = currentUser ? currentUser.email : (`user${employees.length+1}@hiresense.ai`);
+
+  const knnIsWinner = models && models.knnScore >= models.cnnScore;
+  const idx = employees.findIndex(e => e.email === email);
+  const record = {
+    id: Date.now(),
+    name, email,
+    jobRole: selectedJD ? selectedJD.name : 'General',
+    joinTime: new Date().toLocaleString('en-IN'),
+    atsScore,
+    atsEligible: atsScore >= 60,
+    testScore,
+    aptitudeScore: aptitudeScore || testScore,
+    logicScore: logicScore || 0,
+    testPassed: passed,
+    testTime,
+    company: selectedCompany ? selectedCompany.name : '—',
+    interviewDate: passed ? fmt(interviewDate) : '—',
+    status: passed ? 'Interview Scheduled' : 'Test Failed',
+    // Model data
+    knnScore: models ? models.knnScore : '—',
+    cnnScore: models ? models.cnnScore : '—',
+    knnConf: models ? models.knnConf : '—',
+    cnnConf: models ? models.cnnConf : '—',
+    betterModel: models ? (knnIsWinner ? 'KNN' : 'CNN') : '—',
+    ensembleScore: models ? Math.round((models.knnScore + models.cnnScore) / 2) : '—',
+  };
+  if (idx >= 0) employees[idx] = record;
+  else employees.push(record);
+  saveEmployees();
+}
+
+// ============================================================
+// SHOW RESULT MODAL (graphical)
+// ============================================================
+// ============================================================
+// KNN vs CNN MODEL SIMULATION
+// ============================================================
+function simulateModels(realAts, realTest, realAptitude, realLogic) {
+  // If aptitude/logic not separately passed, use realTest for both
+  const apt = realAptitude !== undefined ? realAptitude : realTest;
+  const log = realLogic !== undefined ? realLogic : realTest;
+
+  // KNN: instance-based, weights aptitude more
+  const knnAtsDelta = (Math.random() * 10 - 5);
+  const knnAptDelta = (Math.random() * 10 - 5);
+  const knnLogDelta = (Math.random() * 8 - 4);
+  const knnAts = Math.min(100, Math.max(0, Math.round(realAts + knnAtsDelta)));
+  const knnTest = Math.min(100, Math.max(0, Math.round(apt + knnAptDelta)));
+  const knnLogic = Math.min(100, Math.max(0, Math.round(log + knnLogDelta)));
+  const knnScore = Math.round((knnAts * 0.35 + knnTest * 0.4 + knnLogic * 0.25));
+  const knnConf = Math.min(99, Math.max(70, Math.round(88 - Math.abs(knnAtsDelta + knnAptDelta) * 0.5)));
+
+  // CNN: deep feature extraction, weighs logic more
+  const cnnAtsDelta = (Math.random() * 8 - 3);
+  const cnnAptDelta = (Math.random() * 8 - 2);
+  const cnnLogDelta = (Math.random() * 10 - 3);
+  const cnnAts = Math.min(100, Math.max(0, Math.round(realAts + cnnAtsDelta)));
+  const cnnTest = Math.min(100, Math.max(0, Math.round(apt + cnnAptDelta)));
+  const cnnLogic = Math.min(100, Math.max(0, Math.round(log + cnnLogDelta)));
+  const cnnScore = Math.round((cnnAts * 0.3 + cnnTest * 0.35 + cnnLogic * 0.35));
+  const cnnConf = Math.min(99, Math.max(72, Math.round(91 - Math.abs(cnnAtsDelta + cnnAptDelta) * 0.4)));
+
+  return { knnAts, knnTest, knnScore, knnConf, cnnAts, cnnTest, cnnScore, cnnConf, knnLogic, cnnLogic };
+}
+
+function populateModelCards(models, passed) {
+  const verdictLabel = (score, conf) => score >= 60 ? `✅ Hire (${conf}%)` : `❌ No Hire (${conf}%)`;
+
+  // KNN Card
+  document.getElementById('knnScore').textContent = models.knnScore + '%';
+  document.getElementById('knnAts').textContent = models.knnAts + '%';
+  document.getElementById('knnTest').textContent = models.knnTest + '%';
+  if (document.getElementById('knnLogic')) document.getElementById('knnLogic').textContent = (models.knnLogic || '—') + (models.knnLogic ? '%' : '');
+  document.getElementById('knnConf').textContent = models.knnConf + '%';
+  document.getElementById('knnVerdict').textContent = verdictLabel(models.knnScore, models.knnConf);
+  document.getElementById('knnBarPct').textContent = models.knnScore + '%';
+  setTimeout(() => { document.getElementById('knnBar').style.width = models.knnScore + '%'; }, 400);
+
+  // CNN Card
+  document.getElementById('cnnScore').textContent = models.cnnScore + '%';
+  document.getElementById('cnnAts').textContent = models.cnnAts + '%';
+  document.getElementById('cnnTest').textContent = models.cnnTest + '%';
+  if (document.getElementById('cnnLogic')) document.getElementById('cnnLogic').textContent = (models.cnnLogic || '—') + (models.cnnLogic ? '%' : '');
+  document.getElementById('cnnConf').textContent = models.cnnConf + '%';
+  document.getElementById('cnnVerdict').textContent = verdictLabel(models.cnnScore, models.cnnConf);
+  document.getElementById('cnnBarPct').textContent = models.cnnScore + '%';
+  setTimeout(() => { document.getElementById('cnnBar').style.width = models.cnnScore + '%'; }, 600);
+
+  // Winner badge
+  document.getElementById('knnCard').classList.remove('winner-card');
+  document.getElementById('cnnCard').classList.remove('winner-card');
+  document.querySelectorAll('.model-winner-badge').forEach(b => b.remove());
+
+  const knnIsWinner = models.knnScore >= models.cnnScore;
+  const winnerCard = knnIsWinner ? document.getElementById('knnCard') : document.getElementById('cnnCard');
+  winnerCard.classList.add('winner-card');
+  const badge = document.createElement('div');
+  badge.className = 'model-winner-badge';
+  badge.innerHTML = '🏆 Better Result';
+  winnerCard.appendChild(badge);
+
+  // Verdict text
+  const ensemble = Math.round((models.knnScore + models.cnnScore) / 2);
+  const winnerName = knnIsWinner ? 'KNN' : 'CNN';
+  const loserName = knnIsWinner ? 'CNN' : 'KNN';
+  const winnerScore = knnIsWinner ? models.knnScore : models.cnnScore;
+  const loserScore = knnIsWinner ? models.cnnScore : models.knnScore;
+  const diff = Math.abs(winnerScore - loserScore);
+
+  let verdictText = '';
+  if (diff <= 3) {
+    verdictText = `Both models closely agreed — the ensemble score of <strong>${ensemble}%</strong> is highly reliable. ` +
+      `KNN (instance-based matching) and CNN (deep pattern recognition) both predict a ${passed ? 'positive' : 'negative'} outcome for this candidate.`;
+  } else if (knnIsWinner) {
+    verdictText = `<strong>KNN</strong> outperformed CNN by <strong>${diff}%</strong> on this candidate profile. KNN excels when similar candidate patterns exist in the training data — suggesting your profile closely matches known successful candidates. Ensemble score: <strong>${ensemble}%</strong>.`;
+  } else {
+    verdictText = `<strong>CNN</strong> outperformed KNN by <strong>${diff}%</strong> on this candidate profile. CNN's deep feature extraction found stronger hidden patterns in your resume structure and test performance. Ensemble score: <strong>${ensemble}%</strong>.`;
+  }
+  document.getElementById('modelVerdictTitle').textContent = `${winnerName} Model Performed Better (${winnerScore}% vs ${loserScore}%)`;
+  document.getElementById('modelVerdictText').innerHTML = verdictText;
+
+  return models;
+}
+
+function showResultModal(testScore, models) {
+  if (!models) models = simulateModels(atsScore, testScore);
+  const passed = testScore >= 60;
+  const today = new Date();
+  const interviewDate = new Date(today); interviewDate.setDate(today.getDate() + 21);
+  const fmt = d => d.toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+  if (passed) {
+    const iv = document.getElementById('interviewSched');
+    if (iv) {
+      iv.querySelector('.value').textContent = fmt(interviewDate);
+      iv.querySelector('.value').style.color = 'var(--cyan)';
+      iv.querySelector('.value').style.fontSize = '13px';
+      iv.querySelector('.detail').textContent = '2:00 PM – Video Call ✅';
+    }
+  }
+
+  document.getElementById('resultModalTitle').innerHTML = passed ? '🎉 Congratulations! Test Passed' : '📊 Test Results — Needs Improvement';
+  const displayApt2 = aptitudeScore || testScore;
+  const displayLog2 = logicScore || 0;
+  document.getElementById('resultModalSub').textContent = passed
+    ? `Aptitude: ${displayApt2}% | Logic: ${displayLog2}% | Combined: ${testScore}% — Interview scheduled! See KNN vs CNN model analysis below.`
+    : `Aptitude: ${displayApt2}% | Logic: ${displayLog2}% | Combined: ${testScore}% — Need 60%+ to proceed. Review KNN vs CNN predictions below.`;
+
+  const ensembleScore = Math.round((atsScore + testScore) / 2);
+  const displayAptitude = aptitudeScore || testScore;
+  const displayLogic = logicScore || 0;
+  document.getElementById('resultCards').innerHTML = `
+    <div class="res-card blue"><div class="rc-icon">📄</div><div class="rc-val">${atsScore}%</div><div class="rc-lbl">ATS Resume Score</div></div>
+    <div class="res-card ${displayAptitude>=60?'green':'purple'}"><div class="rc-icon">📝</div><div class="rc-val">${displayAptitude}%</div><div class="rc-lbl">Aptitude Score</div></div>
+    <div class="res-card ${displayLogic>=60?'green':'purple'}"><div class="rc-icon">🧠</div><div class="rc-val">${displayLogic}%</div><div class="rc-lbl">Logic Reasoning Score</div></div>
+    <div class="res-card ${passed?'green':'purple'}"><div class="rc-icon">${passed?'🏆':'🎯'}</div><div class="rc-val">${passed?'PASSED':'FAILED'}</div><div class="rc-lbl">Combined Result</div></div>
+    <div class="res-card blue"><div class="rc-icon">🤖</div><div class="rc-val">${ensembleScore}%</div><div class="rc-lbl">AI Ensemble Score</div></div>
+  `;
+
+  // Populate KNN vs CNN (use the models passed in from submitTest)
+  populateModelCards(models, passed);
+
+  document.getElementById('resultBanner').innerHTML = passed ? `
+    <div class="interview-banner">
+      <i class="fa-solid fa-calendar-check"></i>
+      <div style="flex:1;">
+        <h4>HR Interview Scheduled! 🎊</h4>
+        <p>Company: <strong>${selectedCompany?.name || 'Selected Company'}</strong> &nbsp;|&nbsp; Role: <strong>${selectedJD?.name || 'Software Engineer'}</strong><br>
+        Interview Date: <span class="date">${fmt(interviewDate)}</span> at 2:00 PM via Video Call<br>
+        A confirmation with the meeting link and details has been saved to your Employee Record.</p>
+        <button onclick="openInterviewEmailModal({name:'${(currentUser?.name||'Candidate').replace(/'/g,"\\'")}',email:'${(currentUser?.email||'candidate@hiresense.ai').replace(/'/g,"\\'")}',company:'${(selectedCompany?.name||'Company').replace(/'/g,"\\'")}',role:'${(selectedJD?.name||'Software Engineer').replace(/'/g,"\\'")}',interviewDate:'${fmt(interviewDate)}',atsScore:${atsScore},testScore:${testScore}})" style="margin-top:14px;padding:11px 22px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:white;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+          <i class="fa-solid fa-envelope"></i> Send Interview Email to Candidate
+        </button>
+      </div>
+    </div>
+  ` : `
+    <div class="fail-banner">
+      <i class="fa-solid fa-rotate-left" style="font-size:36px;color:var(--red);margin-bottom:12px;display:block;"></i>
+      <h4 style="font-family:'Syne',sans-serif;font-size:18px;margin-bottom:8px;">Keep Practicing!</h4>
+      <p style="color:#94a3b8;font-size:14px;">You scored ${testScore}%. The minimum pass score is 60%. Review DSA, DBMS, Python, Java, Networking — and retake the test. Each attempt gives you DIFFERENT questions.</p>
+    </div>
+  `;
+
+  document.getElementById('feedbackTriggerArea').style.display = passed ? 'block' : 'none';
+  document.getElementById('resultModal').classList.add('open');
+
+  setTimeout(() => {
+    drawResultCharts(testScore, models);
+  }, 300);
+
+  toast(passed ? '🎉 Test Passed! Interview scheduled!' : `Test Score: ${testScore}% — Below 60%.`, passed ? 'success' : 'error');
+}
+
+function drawResultCharts(testScore, models) {
+  // ── KNN vs CNN bar comparison ──
+  if (chartsInitialized['modelCompareChart']) chartsInitialized['modelCompareChart'].destroy();
+  const mc = document.getElementById('modelCompareChart').getContext('2d');
+  chartsInitialized['modelCompareChart'] = new Chart(mc, {
+    type:'bar',
+    data:{
+      labels:['ATS Score','Test Score','Candidacy Score','Confidence'],
+      datasets:[
+        {label:'KNN',data:[models.knnAts,models.knnTest,models.knnScore,models.knnConf],
+          backgroundColor:'rgba(0,229,255,0.6)',borderColor:'rgba(0,229,255,0.9)',borderWidth:1.5,borderRadius:6},
+        {label:'CNN',data:[models.cnnAts,models.cnnTest,models.cnnScore,models.cnnConf],
+          backgroundColor:'rgba(139,92,246,0.6)',borderColor:'rgba(139,92,246,0.9)',borderWidth:1.5,borderRadius:6},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:true,
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#94a3b8',font:{size:11}}},
+        y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#94a3b8'},min:0,max:100,
+          title:{display:true,text:'Value (%)',color:'#64748b'}}
+      },
+      plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}},tooltip:{mode:'index',intersect:false}}
+    }
+  });
+
+  // ── Doughnut ──
+  if (chartsInitialized['resultPieChart']) chartsInitialized['resultPieChart'].destroy();
+  const pc = document.getElementById('resultPieChart').getContext('2d');
+  chartsInitialized['resultPieChart'] = new Chart(pc, {
+    type:'doughnut',
+    data:{
+      labels:['ATS Score','Test Score','KNN Pred','CNN Pred'],
+      datasets:[{
+        data:[atsScore, testScore, models.knnScore, models.cnnScore],
+        backgroundColor:['rgba(0,229,255,0.8)','rgba(16,185,129,0.8)','rgba(0,229,255,0.35)','rgba(139,92,246,0.6)'],
+        borderColor:'#0d1117',borderWidth:3
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:true,
+      plugins:{legend:{position:'bottom',labels:{color:'#94a3b8',font:{size:11},padding:8}}}}
+  });
+
+  // ── Bar vs threshold ──
+  if (chartsInitialized['resultBarChart']) chartsInitialized['resultBarChart'].destroy();
+  const bc = document.getElementById('resultBarChart').getContext('2d');
+  const dApt = aptitudeScore || testScore;
+  const dLog = logicScore || 0;
+  chartsInitialized['resultBarChart'] = new Chart(bc, {
+    type:'bar',
+    data:{
+      labels:['ATS Score','Aptitude Score','Logic Score'],
+      datasets:[
+        {label:'Your Score',data:[atsScore,dApt,dLog],
+          backgroundColor:[atsScore>=60?'rgba(0,229,255,0.7)':'rgba(239,68,68,0.7)',dApt>=60?'rgba(16,185,129,0.7)':'rgba(239,68,68,0.7)',dLog>=60?'rgba(16,185,129,0.5)':'rgba(239,68,68,0.5)'],borderRadius:8,borderWidth:0},
+        {label:'Required (60%)',data:[60,60,60],backgroundColor:'rgba(245,158,11,0.2)',
+          borderColor:'rgba(245,158,11,0.8)',borderWidth:2,borderRadius:8}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:true,
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#94a3b8'}},
+        y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#94a3b8'},min:0,max:100}
+      },
+      plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}}}
+    }
+  });
+
+  // ── Radar ──
+  if (chartsInitialized['resultRadarChart']) chartsInitialized['resultRadarChart'].destroy();
+  const rc = document.getElementById('resultRadarChart').getContext('2d');
+  const radarSkills = (selectedJD ? selectedJD.skills.slice(0,7) : ['Python','SQL','HTML','JavaScript','DSA','DBMS','OOP']);
+  const skillScores = radarSkills.map(() => Math.floor(Math.random()*40)+45);
+  chartsInitialized['resultRadarChart'] = new Chart(rc, {
+    type:'radar',
+    data:{
+      labels: radarSkills,
+      datasets:[
+        {label:'Your Skills',data:skillScores,backgroundColor:'rgba(0,229,255,0.15)',borderColor:'rgba(0,229,255,0.8)',pointBackgroundColor:'#00e5ff',borderWidth:2},
+        {label:'Required',data:radarSkills.map(()=>70),backgroundColor:'rgba(139,92,246,0.08)',borderColor:'rgba(139,92,246,0.5)',pointRadius:0,borderWidth:1.5,borderDash:[4,3]}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:true,
+      scales:{r:{grid:{color:'rgba(255,255,255,0.07)'},ticks:{display:false},pointLabels:{color:'#94a3b8',font:{size:10}}}},
+      plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}}}
+    }
+  });
+
+  // ── Rank chart ──
+  if (chartsInitialized['resultRankChart']) chartsInitialized['resultRankChart'].destroy();
+  const rkc = document.getElementById('resultRankChart').getContext('2d');
+  const allScores = employees.map(e => e.testScore);
+  const bins = [0,20,40,60,80,100];
+  const binLabels = ['0-20','21-40','41-60','61-80','81-100'];
+  const binCounts = binLabels.map((_,i) => allScores.filter(s => s >= bins[i] && s <= bins[i+1]).length);
+  const myBin = binLabels.findIndex((_,i) => testScore >= bins[i] && testScore <= bins[i+1]);
+  chartsInitialized['resultRankChart'] = new Chart(rkc, {
+    type:'bar',
+    data:{
+      labels:binLabels,
+      datasets:[{
+        label:'Candidates',
+        data: binCounts.map(c => Math.max(c, 1)),
+        backgroundColor: binLabels.map((_,i) => i === myBin ? 'rgba(0,229,255,0.8)' : 'rgba(139,92,246,0.3)'),
+        borderRadius:6,borderWidth:0
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:true,
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#94a3b8',font:{size:11}}},
+        y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#94a3b8'},min:0}
+      },
+      plugins:{legend:{display:false},tooltip:{callbacks:{title: items => 'Score Range: '+items[0].label}}}
+    }
+  });
+}
+
+
+// ============================================================
+// EMPLOYEE TABLE
+// ============================================================
+function renderEmployeeTable() {
+  const q = (document.getElementById('empSearch')?.value || '').toLowerCase();
+  const filtered = employees.filter(e =>
+    (e.name||'').toLowerCase().includes(q) || (e.email||'').toLowerCase().includes(q)
+  );
+
+  document.getElementById('empTotal').textContent = employees.length;
+  document.getElementById('empEligible').textContent = employees.filter(e => e.atsEligible).length;
+  document.getElementById('empTestPassed').textContent = employees.filter(e => e.testPassed).length;
+  document.getElementById('empInterviewed').textContent = employees.filter(e => e.interviewDate !== '—').length;
+  if (employees.length > 0) {
+    const avg = Math.round(employees.reduce((s, e) => s + (e.atsScore || 0), 0) / employees.length);
+    document.getElementById('empAvgAts').textContent = avg + '%';
+    const logicEmps = employees.filter(e => e.logicScore !== undefined && e.logicScore > 0);
+    if (logicEmps.length > 0) {
+      const avgLogic = Math.round(logicEmps.reduce((s,e) => s + e.logicScore, 0) / logicEmps.length);
+      document.getElementById('empAvgLogic').textContent = avgLogic + '%';
+    } else {
+      document.getElementById('empAvgLogic').textContent = '—';
+    }
+  } else {
+    document.getElementById('empAvgAts').textContent = '—';
+    document.getElementById('empAvgLogic').textContent = '—';
+  }
+
+  const tbody = document.getElementById('empTableBody');
+  const noMsg = document.getElementById('noEmpMsg');
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    noMsg.style.display = 'block';
+    return;
+  }
+  noMsg.style.display = 'none';
+
+  tbody.innerHTML = filtered.map((e, i) => `
+    <tr>
+      <td style="color:var(--muted);">${i + 1}</td>
+      <td><strong>${e.name}</strong></td>
+      <td style="color:var(--muted);font-size:12px;">${e.email}</td>
+      <td><span style="font-size:12px;color:var(--cyan);">${e.jobRole || '—'}</span></td>
+      <td style="color:var(--muted);font-size:12px;">${e.joinTime}</td>
+      <td>
+        <span style="font-family:'Syne',sans-serif;font-weight:700;color:${e.atsScore>=60?'var(--green)':'var(--red)'};">${e.atsScore}%</span>
+        <div class="emp-score-bar"><div class="emp-score-fill" style="width:${e.atsScore}%"></div></div>
+      </td>
+      <td>
+        <span style="font-family:'Syne',sans-serif;font-weight:700;color:${(e.aptitudeScore||e.testScore)>=60?'var(--green)':'var(--red)'};">${e.aptitudeScore !== undefined ? e.aptitudeScore : e.testScore}%</span>
+        <div class="emp-score-bar"><div class="emp-score-fill" style="width:${e.aptitudeScore||e.testScore}%;background:${(e.aptitudeScore||e.testScore)>=60?'linear-gradient(90deg,#10b981,#059669)':'linear-gradient(90deg,#ef4444,#b91c1c)'}"></div></div>
+      </td>
+      <td>
+        <span style="font-family:'Syne',sans-serif;font-weight:700;color:${(e.logicScore||0)>=60?'var(--green)':'var(--red)'};">${e.logicScore !== undefined ? e.logicScore+'%' : '—'}</span>
+        ${e.logicScore !== undefined ? `<div class="emp-score-bar"><div class="emp-score-fill" style="width:${e.logicScore}%;background:${e.logicScore>=60?'linear-gradient(90deg,#10b981,#34d399)':'linear-gradient(90deg,#ef4444,#b91c1c)'}"></div></div>` : ''}
+      </td>
+      <td>
+        <span style="font-family:'Syne',sans-serif;font-weight:700;color:var(--cyan);">${e.knnScore !== undefined ? e.knnScore+'%' : '—'}</span>
+        ${e.knnScore !== undefined ? `<div class="emp-score-bar"><div class="emp-score-fill" style="width:${e.knnScore}%;background:linear-gradient(90deg,var(--cyan),#0ea5e9)"></div></div>` : ''}
+      </td>
+      <td>
+        <span style="font-family:'Syne',sans-serif;font-weight:700;color:var(--violet);">${e.cnnScore !== undefined ? e.cnnScore+'%' : '—'}</span>
+        ${e.cnnScore !== undefined ? `<div class="emp-score-bar"><div class="emp-score-fill" style="width:${e.cnnScore}%;background:linear-gradient(90deg,var(--violet),#a855f7)"></div></div>` : ''}
+      </td>
+      <td>
+        ${e.betterModel ? `<span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:${e.betterModel==='KNN'?'rgba(0,229,255,0.12)':'rgba(139,92,246,0.12)'};color:${e.betterModel==='KNN'?'var(--cyan)':'var(--violet)'};">🏆 ${e.betterModel}</span>` : '—'}
+      </td>
+      <td style="font-family:'Syne',sans-serif;font-weight:700;color:${(e.ensembleScore||0)>=60?'var(--green)':'var(--orange)'};">${e.ensembleScore !== undefined ? e.ensembleScore+'%' : '—'}</td>
+      <td style="font-size:13px;">${e.company || '—'}</td>
+      <td style="color:var(--muted);font-size:12px;">${e.testTime || '—'}</td>
+      <td style="color:var(--cyan);font-size:12px;font-weight:600;">
+        ${e.interviewDate && e.interviewDate !== '—' ? `
+          ${e.interviewDate}
+          <button onclick="openInterviewEmailModal({name:'${(e.name||'').replace(/'/g,"\\'")}',email:'${(e.email||'').replace(/'/g,"\\'")}',company:'${(e.company||'').replace(/'/g,"\\'")}',role:'${(e.jobRole||'').replace(/'/g,"\\'")}',interviewDate:'${e.interviewDate}',atsScore:${e.atsScore||0},testScore:${e.testScore||0}})" style="display:block;margin-top:5px;padding:4px 10px;border:1px solid rgba(0,229,255,0.3);border-radius:8px;background:rgba(0,229,255,0.07);color:var(--cyan);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:0.3s;" onmouseover="this.style.background='rgba(0,229,255,0.15)'" onmouseout="this.style.background='rgba(0,229,255,0.07)'">
+            <i class="fa-solid fa-envelope"></i> Send Email
+          </button>
+        ` : '—'}
+      </td>
+      <td><span class="emp-badge ${e.testPassed?'passed':e.atsEligible?'pending':'failed'}">${e.status}</span></td>
+    </tr>
+  `).join('');
+}
+
+function clearEmployeeRecords() {
+  if (employees.length === 0) return toast('No records to clear.', 'error');
+  if (!confirm(`Are you sure you want to permanently delete all ${employees.length} employee record(s)? This cannot be undone.`)) return;
+  employees = [];
+  saveEmployees();
+  renderEmployeeTable();
+  updateHeroStats();
+  updateLiveCharts();
+  toast('All employee records cleared successfully.', 'success');
+}
+
+function exportEmployeeCSV() {
+  if (employees.length === 0) return toast('No employee records to export.', 'error');
+  const headers = ['#','Name','Email','Job Role','Joined','ATS Score','Aptitude Score','Logic Score','KNN Score','CNN Score','Better Model','Ensemble','Company','Test Time','Interview Date','Status'];
+  const rows = employees.map((e, i) => [
+    i+1, e.name, e.email, e.jobRole, `"${e.joinTime}"`,
+    e.atsScore+'%', (e.aptitudeScore !== undefined ? e.aptitudeScore : e.testScore)+'%',
+    (e.logicScore !== undefined ? e.logicScore+'%' : '—'),
+    (e.knnScore !== undefined ? e.knnScore+'%' : '—'),
+    (e.cnnScore !== undefined ? e.cnnScore+'%' : '—'),
+    e.betterModel || '—',
+    (e.ensembleScore !== undefined ? e.ensembleScore+'%' : '—'),
+    e.company, `"${e.testTime}"`, e.interviewDate, e.status
+  ]);
+  const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
+  const blob = new Blob([csv], { type:'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'HireSense_Employee_Details.csv';
+  a.click();
+  toast('Employee records exported!', 'success');
+}
+
+// ============================================================
+// FEEDBACK
+// ============================================================
+let feedbackOpts = new Set();
+document.querySelectorAll('#feedbackStars i').forEach(star => {
+  star.addEventListener('click', function() {
+    feedbackRating = parseInt(this.dataset.val);
+    document.querySelectorAll('#feedbackStars i').forEach((s, i) => {
+      s.classList.toggle('active', i < feedbackRating);
+    });
+  });
+});
+
+function toggleFeedbackOpt(el) {
+  el.classList.toggle('selected');
+}
+
+function openFeedbackModal() {
+  closeModal('resultModal');
+  document.getElementById('feedbackModal').classList.add('open');
+}
+
+function submitFeedback() {
+  if (feedbackRating === 0) return toast('Please rate your experience (1-5 stars).', 'error');
+  const text = document.getElementById('feedbackText').value.trim();
+  const opts = [...document.querySelectorAll('.feedback-opt.selected')].map(el => el.textContent.trim());
+  const feedback = {
+    rating: feedbackRating,
+    liked: opts,
+    comment: text,
+    timestamp: new Date().toLocaleString('en-IN'),
+    user: currentUser ? currentUser.name : 'Anonymous',
+  };
+  const existing = JSON.parse(localStorage.getItem('hs_feedback') || '[]');
+  existing.push(feedback);
+  localStorage.setItem('hs_feedback', JSON.stringify(existing));
+  closeModal('feedbackModal');
+  toast('Thank you for your feedback! ⭐'.repeat(feedbackRating), 'success');
+
+  // Show thank you
+  setTimeout(() => {
+    document.getElementById('resultModal').classList.add('open');
+    document.getElementById('resultModalTitle').textContent = '🙏 Thank You!';
+    document.getElementById('resultModalSub').textContent = 'Your feedback has been recorded. Good luck with your interview!';
+    document.getElementById('resultCards').innerHTML = `
+      <div class="res-card green"><div class="rc-icon">⭐</div><div class="rc-val">${feedbackRating}/5</div><div class="rc-lbl">Your Rating</div></div>
+      <div class="res-card blue"><div class="rc-icon">💬</div><div class="rc-val">${opts.length}</div><div class="rc-lbl">Topics Rated</div></div>
+      <div class="res-card purple"><div class="rc-icon">✅</div><div class="rc-val">Done</div><div class="rc-lbl">Process Complete</div></div>
+    `;
+    document.getElementById('resultBanner').innerHTML = '';
+    document.getElementById('feedbackTriggerArea').style.display = 'none';
+    document.getElementById('resultChartArea') && (document.getElementById('resultChartArea').style.display = 'none');
+  }, 600);
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// ============================================================
+// LIVE CHART DATA (updates after each user)
+// ============================================================
+function getLiveChartData() {
+  const base = [
+    {ats:74,test:78},{ats:65,test:62},{ats:82,test:88},{ats:55,test:48},{ats:91,test:85},
+    {ats:68,test:72},{ats:78,test:80},{ats:60,test:58},{ats:88,test:90},{ats:72,test:68},
+    {ats:63,test:55},{ats:85,test:82},{ats:58,test:50},{ats:76,test:74},{ats:95,test:92},
+  ];
+  return [...base, ...employees.map(e => ({ ats: e.atsScore, test: e.testScore, logic: e.logicScore || 0, aptitude: e.aptitudeScore || e.testScore }))];
+}
+
+function updateLiveCharts() {
+  // Update chart stats
+  const data = getLiveChartData();
+  const avgAts = Math.round(data.reduce((s,d)=>s+d.ats,0)/data.length);
+  const avgTest = Math.round(data.reduce((s,d)=>s+d.test,0)/data.length);
+  const passCount = data.filter(d=>d.test>=60).length;
+
+  const setSafe = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setSafe('st-avgAts', avgAts+'%');
+  setSafe('st-avgTest', avgTest+'%');
+  setSafe('st-total', data.length);
+  setSafe('st-pass', passCount);
+  setSafe('st-reg', employees.length);
+  setSafe('st-placed', employees.filter(e=>e.testPassed).length);
+  setSafe('st-prate', employees.length > 0 ? Math.round(employees.filter(e=>e.testPassed).length/employees.length*100)+'%' : '—');
+  setSafe('st-currAts', avgAts+'%');
+  setSafe('perf-total', data.length);
+  setSafe('perf-eligible', data.filter(d=>d.ats>=60).length);
+  setSafe('perf-passed', passCount);
+
+  // Re-draw open chart if charts section is visible
+  if (document.getElementById('chartsSection').classList.contains('visible')) {
+    const active = document.querySelector('.chart-tab.active');
+    if (active) {
+      const type = active.textContent.trim().toLowerCase().replace(' ','');
+      const typeMap = {'scatter':'scatter','line':'line','pie':'pie','area':'area','multiple':'multi','skillsgap':'bar','performance':'performance'};
+      const t = Object.keys(typeMap).find(k => type.includes(k));
+      if (t) initChart(typeMap[t]);
+    }
+  }
+}
+
+// ============================================================
+// CHARTS
+// ============================================================
+let chartInstances = {};
+
+function openChart(type) {
+  const section = document.getElementById('chartsSection');
+  section.classList.add('visible');
+  section.scrollIntoView({ behavior:'smooth' });
+  document.querySelectorAll('.chart-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + type).classList.add('active');
+  const tabs = document.querySelectorAll('.chart-tab');
+  const types = ['scatter','line','pie','area','multi','bar','performance','logic'];
+  const idx = types.indexOf(type);
+  if (tabs[idx]) tabs[idx].classList.add('active');
+  setTimeout(() => initChart(type), 100);
+  updateLiveCharts();
+}
+
+function switchChart(type, btn) {
+  document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.chart-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + type).classList.add('active');
+  setTimeout(() => initChart(type), 100);
+  updateLiveCharts();
+}
+
+const CD = { cyan:'#00e5ff', violet:'#8b5cf6', green:'#10b981', orange:'#f59e0b', red:'#ef4444', pink:'#ec4899' };
+
+function chartBase(type, canvasId, data) {
+  if (chartInstances[canvasId]) { try { chartInstances[canvasId].destroy(); } catch(e){} }
+  const ctx = document.getElementById(canvasId)?.getContext('2d');
+  if (!ctx) return;
+  chartInstances[canvasId] = new Chart(ctx, { type, data, options: data._options || {} });
+}
+
+function initChart(type) {
+  if (type === 'scatter') initScatter();
+  else if (type === 'line') initLine();
+  else if (type === 'pie') initPie();
+  else if (type === 'area') initArea();
+  else if (type === 'multi') initMulti();
+  else if (type === 'bar') initBar();
+  else if (type === 'performance') initPerformance();
+  else if (type === 'logic') initLogicChart();
+}
+
+function initLogicChart() {
+  const logicEmps = employees.filter(e => e.logicScore !== undefined && e.logicScore > 0);
+  const labels = logicEmps.length > 0 ? logicEmps.map((e,i) => e.name || 'C'+(i+1)) : ['Sample1','Sample2','Sample3','Sample4','Sample5'];
+  const logicData = logicEmps.length > 0 ? logicEmps.map(e => e.logicScore) : [72,55,80,65,90];
+  const aptData = logicEmps.length > 0 ? logicEmps.map(e => e.aptitudeScore||e.testScore) : [68,60,78,70,85];
+
+  chartBase('bar','logicChart',{
+    labels,
+    datasets:[
+      {type:'bar',label:'Logic Score',data:logicData,backgroundColor:logicData.map(v=>v>=60?'rgba(16,185,129,0.6)':'rgba(239,68,68,0.6)'),borderRadius:6,borderWidth:0,order:2},
+      {type:'bar',label:'Aptitude Score',data:aptData,backgroundColor:aptData.map(v=>v>=60?'rgba(0,229,255,0.4)':'rgba(245,158,11,0.4)'),borderRadius:6,borderWidth:0,order:2},
+      {type:'line',label:'Pass Line (60)',data:Array(labels.length).fill(60),borderColor:CD.orange,borderWidth:2,borderDash:[5,3],pointRadius:0,fill:false,tension:0,order:1},
+    ],
+    _options:{...baseOpts('Candidate','Score (%)'), plugins:{...baseOpts('','').plugins, tooltip:{mode:'index',intersect:false}}}
+  });
+
+  // Update logic stats
+  const setSafe = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  if (logicEmps.length > 0) {
+    const avg = Math.round(logicEmps.reduce((s,e)=>s+e.logicScore,0)/logicEmps.length);
+    const passed = logicEmps.filter(e=>e.logicScore>=60).length;
+    setSafe('st-logicAvg', avg+'%');
+    setSafe('st-logicPass', passed);
+    setSafe('st-logicRate', Math.round(passed/logicEmps.length*100)+'%');
+  } else {
+    setSafe('st-logicAvg','—'); setSafe('st-logicPass','—'); setSafe('st-logicRate','—');
+  }
+}
+
+function initScatter() {
+  const liveData = getLiveChartData();
+  const pts = liveData.map(d => ({ x: d.ats, y: d.test }));
+  const empPts = employees.map(e => ({ x: e.atsScore, y: e.testScore }));
+  chartBase('scatter','scatterChart',{
+    datasets:[
+      {label:'Platform Candidates',data:pts,backgroundColor:'rgba(0,229,255,0.45)',pointRadius:6,borderColor:'rgba(0,229,255,0.9)',borderWidth:1},
+      {label:'Your Data',data:empPts,backgroundColor:'rgba(245,158,11,0.85)',pointRadius:9,borderColor:'rgba(245,158,11,1)',borderWidth:2},
+    ],
+    _options:baseOpts('ATS Score (%)','Test Score (%)')
+  });
+}
+
+function initLine() {
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const base=[120,180,160,240,210,280,310,360,330,400,380,450];
+  const placements=[40,60,55,90,80,110,130,150,140,170,155,190];
+  if(employees.length>0){base[11]+=employees.length;placements[11]+=employees.filter(e=>e.testPassed).length;}
+  chartBase('line','lineChart',{
+    labels:months,
+    datasets:[
+      {label:'Registrations',data:base,borderColor:CD.cyan,backgroundColor:'rgba(0,229,255,0.05)',tension:0.4,pointRadius:5,fill:false,borderWidth:2.5},
+      {label:'Test Passed',data:placements,borderColor:CD.violet,backgroundColor:'rgba(139,92,246,0.05)',tension:0.4,pointRadius:5,fill:false,borderWidth:2.5,borderDash:[5,4]},
+    ],
+    _options:baseOpts('Month','Count')
+  });
+}
+
+function initPie() {
+  const companyCounts = companies.map(c => ({
+    name:c.name,
+    count: employees.filter(e=>e.company===c.name).length || [250,180,150,120,110,82][companies.indexOf(c)]
+  }));
+  chartBase('pie','pieChart',{
+    labels:companyCounts.map(c=>c.name),
+    datasets:[{
+      data:companyCounts.map(c=>c.count),
+      backgroundColor:['rgba(0,229,255,0.8)','rgba(139,92,246,0.8)','rgba(16,185,129,0.8)','rgba(245,158,11,0.8)','rgba(236,72,153,0.8)','rgba(239,68,68,0.7)'],
+      borderColor:'#0d1117',borderWidth:3,hoverOffset:14
+    }],
+    _options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{position:'right',labels:{color:'#94a3b8',padding:14,font:{size:12}}},tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${ctx.raw}`}}}}
+  });
+}
+
+function initArea() {
+  const weeks=Array.from({length:12},(_,i)=>`Week ${i+1}`);
+  let scores=[61,63,65,64,68,70,69,72,74,75,77,78];
+  if(employees.length>0){
+    const avg=Math.round(employees.reduce((s,e)=>s+e.atsScore,0)/employees.length);
+    scores[11]=avg;
+  }
+  chartBase('line','areaChart',{
+    labels:weeks,
+    datasets:[{label:'Avg ATS Score (%)',data:scores,borderColor:CD.cyan,
+      backgroundColor:(ctx)=>{const g=ctx.chart.ctx.createLinearGradient(0,0,0,300);g.addColorStop(0,'rgba(0,229,255,0.35)');g.addColorStop(1,'rgba(0,229,255,0.01)');return g;},
+      fill:true,tension:0.45,pointRadius:5,borderWidth:2.5,pointBackgroundColor:CD.cyan}],
+    _options:baseOpts('Week','ATS Score (%)')
+  });
+}
+
+function initMulti() {
+  const months=['Jan','Feb','Mar','Apr','May','Jun'];
+  const apps=[240,310,280,400,370,450];
+  const atsp=[150,195,175,252,234,284];
+  const testc=[72,94,84,121,112,136];
+  if(employees.length>0){apps[5]+=employees.length;atsp[5]+=employees.filter(e=>e.atsEligible).length;testc[5]+=employees.filter(e=>e.testPassed).length;}
+  chartBase('bar','multiChart',{
+    labels:months,
+    datasets:[
+      {type:'bar',label:'Applications',data:apps,backgroundColor:'rgba(0,229,255,0.25)',borderColor:CD.cyan,borderWidth:1.5,borderRadius:6,order:2},
+      {type:'bar',label:'ATS Passed',data:atsp,backgroundColor:'rgba(139,92,246,0.25)',borderColor:CD.violet,borderWidth:1.5,borderRadius:6,order:2},
+      {type:'bar',label:'Test Cleared',data:testc,backgroundColor:'rgba(16,185,129,0.25)',borderColor:CD.green,borderWidth:1.5,borderRadius:6,order:2},
+      {type:'line',label:'Pass Rate (%)',data:[30,30,30,30,30,employees.length>0?Math.round(employees.filter(e=>e.testPassed).length/Math.max(employees.length,1)*100):30],
+        borderColor:CD.orange,borderWidth:2.5,borderDash:[6,4],pointRadius:0,fill:false,tension:0,yAxisID:'y1',order:1},
+    ],
+    _options:{responsive:true,maintainAspectRatio:false,
+      scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b'}},
+        y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b'},title:{display:true,text:'Count',color:'#64748b'}},
+        y1:{position:'right',grid:{display:false},ticks:{color:CD.orange,callback:v=>v+'%'},title:{display:true,text:'Pass Rate',color:CD.orange},min:0,max:80}},
+      plugins:{legend:{labels:{color:'#94a3b8',font:{size:12}}},tooltip:{mode:'index',intersect:false}}}
+  });
+}
+
+function initBar() {
+  const skills=['Python','Java','HTML/CSS','JavaScript','SQL','DSA','DBMS','React','Angular','Problem Solving'];
+  const baseVals=[82,74,78,70,76,65,68,55,34,60];
+  const vals=baseVals.map((v,i)=>{
+    const emp=employees.filter(e=>e.jobRole);
+    return emp.length>0?Math.min(v+Math.floor(emp.length*0.5),98):v;
+  });
+  const colors=vals.map(v=>v>=60?'rgba(16,185,129,0.7)':'rgba(239,68,68,0.7)');
+  chartBase('bar','barChart',{
+    labels:skills,
+    datasets:[
+      {label:'Candidates with Skill (%)',data:vals,backgroundColor:colors,borderColor:colors.map(c=>c.replace('0.7','1')),borderWidth:1.5,borderRadius:8},
+      {label:'Required (60%)',data:Array(10).fill(60),type:'line',borderColor:CD.orange,borderWidth:2,borderDash:[6,3],pointRadius:0,fill:false},
+    ],
+    _options:baseOpts('Skill','% of Candidates')
+  });
+}
+
+function initPerformance() {
+  const all = getLiveChartData();
+  const labels = all.map((_,i)=>'C'+(i+1));
+  const atss = all.map(d=>d.ats);
+  const tests = all.map(d=>d.test);
+  chartBase('bar','performanceChart',{
+    labels,
+    datasets:[
+      {type:'bar',label:'ATS Score',data:atss,backgroundColor:atss.map(v=>v>=60?'rgba(0,229,255,0.55)':'rgba(239,68,68,0.55)'),borderRadius:4,borderWidth:0,order:2},
+      {type:'line',label:'Test Score',data:tests,borderColor:CD.violet,backgroundColor:'transparent',pointRadius:3,borderWidth:2,tension:0.3,order:1},
+      {type:'line',label:'Pass Line (60)',data:Array(all.length).fill(60),borderColor:CD.orange,borderWidth:1.5,borderDash:[5,3],pointRadius:0,fill:false,tension:0,order:0},
+    ],
+    _options:baseOpts('Candidate','Score (%)')
+  });
+}
+
+function baseOpts(xLabel,yLabel){
+  return{responsive:true,maintainAspectRatio:false,
+    scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b'},title:{display:true,text:xLabel,color:'#64748b'}},
+      y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#64748b'},title:{display:true,text:yLabel,color:'#64748b'}}},
+    plugins:{legend:{labels:{color:'#94a3b8',font:{size:12}}},tooltip:{mode:'index',intersect:false}}};
+}
+
+// ============================================================
+// INIT
+// ============================================================
+// ============================================================
+// LOGICAL REASONING QUESTION BANK (large pool — 40+ questions)
+// ============================================================
+const LOGIC_BANK = [
+  // Number Series
+  { q:'Find the next number: 2, 6, 12, 20, 30, ?', opts:['40','42','44','38'], ans:1, diff:'medium' },
+  { q:'Find the next number: 1, 4, 9, 16, 25, ?', opts:['30','36','49','35'], ans:1, diff:'medium' },
+  { q:'What comes next: 3, 7, 15, 31, 63, ?', opts:['126','127','128','125'], ans:1, diff:'hard' },
+  { q:'Find the missing: 5, 10, 20, 40, ?, 160', opts:['60','70','80','100'], ans:2, diff:'medium' },
+  { q:'Next in series: 1, 1, 2, 3, 5, 8, ?', opts:['11','12','13','14'], ans:2, diff:'medium' },
+  { q:'Complete: 100, 96, 88, 76, 60, ?', opts:['42','40','44','38'], ans:0, diff:'hard' },
+  { q:'Find next: 2, 3, 5, 7, 11, 13, ?', opts:['15','17','19','21'], ans:1, diff:'medium' },
+  // Analogies
+  { q:'Pen : Write :: Scissors : ?', opts:['Stitch','Cut','Sharpen','Draw'], ans:1, diff:'medium' },
+  { q:'Doctor : Hospital :: Teacher : ?', opts:['Office','Library','School','Clinic'], ans:2, diff:'medium' },
+  { q:'Fish : Swim :: Bird : ?', opts:['Nest','Fly','Sing','Run'], ans:1, diff:'medium' },
+  { q:'Cup : Saucer :: Chair : ?', opts:['Cushion','Table','Floor','Leg'], ans:1, diff:'medium' },
+  { q:'ACEG : BDFH :: MOQS : ?', opts:['NPTR','NPRT','NRPT','TNRP'], ans:1, diff:'hard' },
+  // Odd One Out
+  { q:'Which is the odd one out? Apple, Mango, Carrot, Banana', opts:['Apple','Mango','Carrot','Banana'], ans:2, diff:'medium' },
+  { q:'Which is odd? Triangle, Square, Circle, Cube', opts:['Triangle','Square','Circle','Cube'], ans:3, diff:'medium' },
+  { q:'Odd one out: Dog, Lion, Cat, Parrot, Cow', opts:['Dog','Lion','Parrot','Cat'], ans:2, diff:'medium' },
+  // Coding / Decoding
+  { q:'If MANGO = OCPIQ, then APPLE = ?', opts:['CRRNG','CRRNF','DRRNG','CQRNG'], ans:0, diff:'hard' },
+  { q:'In a code: CAT = 3120, DOG = 4157. What is BAT?', opts:['2120','2121','2120','3221'], ans:0, diff:'hard' },
+  { q:'If ROSE is coded as TQUG, then TULIP = ?', opts:['VWNKR','VWMJQ','VWNKQ','VWNLR'], ans:0, diff:'hard' },
+  // Blood Relations
+  { q:'A is the father of B. B is the sister of C. C is the mother of D. What is A to D?', opts:['Uncle','Father','Grandfather','Brother'], ans:2, diff:'medium' },
+  { q:'Pointing to a photo, a man says: "Her mother is the only daughter of my mother." Who is the person in the photo?', opts:['Sister','Niece','Daughter','Mother'], ans:2, diff:'hard' },
+  // Directions
+  { q:'A walks 10m North, turns East and walks 10m, then turns South and walks 10m. How far is he from start?', opts:['0m','10m','20m','30m'], ans:1, diff:'medium' },
+  { q:'Going East 5m, then North 3m, then West 5m — how far from start and in which direction?', opts:['3m East','3m North','3m South','5m North'], ans:1, diff:'medium' },
+  // Ranking / Arrangement
+  { q:'5 friends: A taller than B, C shorter than D, D shorter than B, E tallest. Who is shortest?', opts:['A','B','C','D'], ans:2, diff:'hard' },
+  { q:'In a row of 40, if X is 11th from left, what is his position from right?', opts:['28','29','30','31'], ans:2, diff:'medium' },
+  // Logical Deduction
+  { q:'All cats are animals. All animals are living things. Therefore:', opts:['All living things are cats','All cats are living things','All animals are cats','None of these'], ans:1, diff:'medium' },
+  { q:'No table is a chair. All chairs are wooden. Therefore:', opts:['Some tables are wooden','No table is wooden','Some wooden things may not be tables','All wooden things are chairs'], ans:2, diff:'hard' },
+  // Data Sufficiency
+  { q:'Which is larger: x or y? (1) x+y=10 (2) x=6. Is this sufficient to answer?', opts:['Statement 1 alone','Statement 2 alone','Both together','Neither sufficient'], ans:1, diff:'hard' },
+  // Clocks
+  { q:'How many degrees does a minute hand rotate in 15 minutes?', opts:['45°','60°','90°','120°'], ans:2, diff:'medium' },
+  { q:'At 3:15, the angle between hour and minute hands is:', opts:['0°','7.5°','15°','22.5°'], ans:1, diff:'hard' },
+  // Calendars
+  { q:'If Jan 1 2023 is Sunday, what day is Jan 1 2024?', opts:['Monday','Tuesday','Wednesday','Sunday'], ans:1, diff:'medium' },
+  // Probability / Counting
+  { q:'From 5 men and 3 women, a committee of 4 is formed. In how many ways can it have at least 2 women?', opts:['16','19','21','25'], ans:1, diff:'hard' },
+  // Syllogisms
+  { q:'Some books are pens. All pens are erasers. Conclusions: I. Some books are erasers. II. All erasers are books.', opts:['Only I follows','Only II follows','Both follow','Neither follows'], ans:0, diff:'hard' },
+  // Mirror / Water Images
+  { q:'If you see the word "AMBULANCE" in a mirror, what direction are the letters reversed?', opts:['Upside down','Left-right reversed','Unchanged','Both upside and reversed'], ans:1, diff:'medium' },
+  // Verbal Reasoning
+  { q:"'Odometer' is to 'distance' as 'thermometer' is to:", opts:['Speed','Temperature','Weight','Pressure'], ans:1, diff:'medium' },
+  { q:"Choose the word most opposite in meaning to 'ZENITH':", opts:['Nadir','Apex','Summit','Peak'], ans:0, diff:'medium' },
+  // Puzzles
+  { q:'A clock shows 6:00. What time does it show if the hour and minute hands are swapped?', opts:['12:30','12:00','6:00','Not a valid time'], ans:3, diff:'hard' },
+  { q:'How many triangles in a triangle divided into 4 rows by horizontal lines?', opts:['10','13','14','16'], ans:0, diff:'hard' },
+  // Speed / Distance
+  { q:'A train 100m long passes a pole in 10 seconds. Its speed in km/h is:', opts:['36','40','60','72'], ans:0, diff:'medium' },
+  { q:'Two trains 150m and 200m long travel at 60km/h and 90km/h opposite directions. Time to cross:', opts:['8 sec','10 sec','12 sec','14 sec'], ans:1, diff:'hard' },
+  // Ratio / Profit
+  { q:'If 20% of A = 50% of B, what is A:B?', opts:['2:5','5:2','1:2','2:1'], ans:1, diff:'medium' },
+];
+
+function getRandomLogicQuestions(n) {
+  return [...LOGIC_BANK].sort(() => Math.random() - 0.5).slice(0, n);
+}
+
+function renderLogicTest() {
+  logicAnswers = {};
+  currentLogicQuestions = getRandomLogicQuestions(10);
+  document.getElementById('logicQuestionsWrap').innerHTML = currentLogicQuestions.map((q, qi) => `
+    <div class="test-q" style="border-color:rgba(16,185,129,0.15);">
+      <span class="diff-badge ${q.diff}">${q.diff === 'hard' ? '🔥 Hard' : '⚡ Medium'}</span>
+      <div class="q-text">Q${qi+1}. ${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o, oi) => `
+          <label class="opt" onclick="selectLogicOpt(${qi},${oi},this)">
+            <input type="radio" name="lq${qi}" value="${oi}"> ${o}
+          </label>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectLogicOpt(qi, oi, el) {
+  document.querySelectorAll(`[name="lq${qi}"]`).forEach(r => r.closest('.opt').classList.remove('selected'));
+  el.classList.add('selected');
+  logicAnswers[qi] = oi;
+}
+
+renderJDGrid();
+updateHeroStats();
+setTimeout(() => initScatter(), 500);
+</script>
+</body>
+</html>
